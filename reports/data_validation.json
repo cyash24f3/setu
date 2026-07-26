@@ -1,0 +1,140 @@
+{
+  "path": "data/generated/setu_6000.jsonl",
+  "rows": 6000,
+  "valid": true,
+  "errors": [],
+  "normalized_duplicate_groups": 0,
+  "duplicate_record_ids": 0,
+  "taxonomy_or_metadata_mismatches": 0,
+  "mismatch_examples": [],
+  "semantic_invariant_mismatches": 0,
+  "semantic_mismatch_examples": [],
+  "split_groups": 1348,
+  "field_distributions": {
+    "intent": {
+      "complaint": 2600,
+      "negotiating": 450,
+      "order_inquiry": 850,
+      "out_of_domain": 350,
+      "praise": 600,
+      "refund_request": 800,
+      "spam": 350
+    },
+    "category": {
+      "None": 150,
+      "account": 600,
+      "offers": 550,
+      "ood": 350,
+      "orders": 1300,
+      "payments": 600,
+      "products": 650,
+      "refunds": 950,
+      "returns": 500,
+      "spam": 350
+    },
+    "issue_type": {
+      "None": 600,
+      "address_update": 100,
+      "call_now": 117,
+      "card_charged_twice": 100,
+      "cashback_issue": 100,
+      "click_link": 116,
+      "cod_issue": 100,
+      "coupon_request": 112,
+      "damaged_product": 100,
+      "delivery_delayed": 100,
+      "discount_request": 113,
+      "earn_money": 117,
+      "email_update": 100,
+      "emi_issue": 100,
+      "exchange_request": 100,
+      "expected_delivery": 284,
+      "fake_product": 100,
+      "installation_issue": 100,
+      "joke_request": 70,
+      "login_issue": 100,
+      "missing_accessories": 100,
+      "money_not_credited": 160,
+      "negotiation": 113,
+      "order_cancelled": 100,
+      "order_status": 283,
+      "otp_issue": 100,
+      "partial_refund": 160,
+      "payment_timeout": 100,
+      "phone_number_update": 100,
+      "price_match": 112,
+      "product_defective": 100,
+      "profile_update": 100,
+      "recipe_query": 70,
+      "refund_failed": 160,
+      "refund_pending": 160,
+      "refund_status": 160,
+      "replacement_request": 100,
+      "return_pickup": 100,
+      "sports_score": 70,
+      "track_package": 283,
+      "translate_request": 70,
+      "upi_failed": 100,
+      "wallet_issue": 100,
+      "warranty_issue": 100,
+      "weather_query": 70,
+      "wrong_address": 100,
+      "wrong_size": 100
+    },
+    "urgency": {
+      "high": 821,
+      "low": 3339,
+      "medium": 1840
+    },
+    "sentiment": {
+      "negative": 2669,
+      "neutral": 2657,
+      "positive": 674
+    },
+    "language_mix": {
+      "balanced": 4101,
+      "english_dominant": 894,
+      "hindi_dominant": 1005
+    },
+    "payment_method": {
+      "None": 5162,
+      "card": 160,
+      "cod": 155,
+      "emi": 152,
+      "netbanking": 61,
+      "upi": 159,
+      "wallet": 151
+    },
+    "resolution_requested": {
+      "discount": 450,
+      "information": 1892,
+      "none": 1300,
+      "refund": 1089,
+      "replacement": 457,
+      "status_update": 812
+    }
+  },
+  "null_rates": {
+    "category": 0.025,
+    "issue_type": 0.1,
+    "order_id": 0.6548333333333334,
+    "product_name": 0.7795,
+    "payment_method": 0.8603333333333333
+  },
+  "text_length_words": {
+    "min": 6,
+    "p50": 22,
+    "p90": 28,
+    "p95": 30,
+    "p99": 33,
+    "max": 38
+  },
+  "text_length_chars": {
+    "min": 29,
+    "p50": 126,
+    "p90": 164,
+    "p95": 174,
+    "p99": 190,
+    "max": 214
+  }
+}

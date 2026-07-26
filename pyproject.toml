@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "setu-ai"
+version = "0.1.0"
+description = "Hinglish e-commerce support understanding with Qwen3.5 and MLX"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "matplotlib>=3.9,<4",
+  "numpy>=2.1,<3",
+  "pandas>=2.2,<3",
+  "pydantic>=2.9,<3",
+  "pyyaml>=6.0,<7",
+  "scikit-learn>=1.5,<2",
+]
+
+[project.optional-dependencies]
+mlx = [
+  "mlx>=0.31,<0.33",
+  "mlx-lm[train]>=0.31,<0.33",
+]
+tracking = ["wandb>=0.22,<0.30"]
+demo = ["gradio>=5,<7"]
+dev = [
+  "mypy>=1.13,<2",
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.8,<1",
+  "types-PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+setu = "setu.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+setu = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["setu"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "gradio.*", "mlx.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "setu.demo"
+disable_error_code = ["attr-defined"]

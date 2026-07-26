@@ -1,0 +1,28 @@
+model: "mlx-community/Qwen3.5-4B-MLX-4bit"
+data: "data/processed/mlx"
+adapter_path: "artifacts/adapters/4b-final"
+fine_tune_type: "lora"
+num_layers: 16
+batch_size: 1
+grad_accumulation_steps: 8
+max_seq_length: 384
+grad_checkpoint: true
+iters: 700
+learning_rate: 0.00008
+steps_per_report: 10
+steps_per_eval: 100
+val_batches: 30
+save_every: 100
+mask_prompt: true
+seed: 42
+lora_parameters:
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  scale: 2.0
+  keys:
+    - "self_attn.q_proj"
+    - "self_attn.v_proj"
+    - "linear_attn.in_proj_qkv"
+    - "linear_attn.out_proj"
+

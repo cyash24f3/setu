@@ -1,0 +1,26 @@
+{
+  "model_id": "mlx-community/Qwen3.5-2B-MLX-4bit",
+  "model_revision": "93760be4f1f69842a46bc13dbdc0f19e291392a3",
+  "dataset_sha256": "e050d800d3e385015a41c12bc967af73c7325dae4818f09cc6842e6e794f63cb",
+  "config": "configs/train_2b_reference.yaml",
+  "iterations": 800,
+  "trainable_parameters": 1094000,
+  "trainable_parameter_percent": 0.058,
+  "peak_memory_gb": 5.731,
+  "wall_clock_minutes": 74.45,
+  "validation_loss": {
+    "1": 1.131,
+    "100": 0.099,
+    "200": 0.049,
+    "300": 0.048,
+    "400": 0.031,
+    "500": 0.028,
+    "600": 0.027,
+    "700": 0.025,
+    "800": 0.027
+  },
+  "selected_checkpoint": 700,
+  "selected_adapter": "artifacts/adapters/2b-selected",
+  "selected_adapter_sha256": "a390b0e2fa79c81327ca372ea741ace6f7fee141bb23810ec4c4f62daf6bc204",
+  "selection_reason": "lowest sampled validation loss"
+}

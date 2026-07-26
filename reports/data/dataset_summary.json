@@ -1,0 +1,44 @@
+{
+  "rows": 6000,
+  "sha256": "e050d800d3e385015a41c12bc967af73c7325dae4818f09cc6842e6e794f63cb",
+  "unique_scenarios": 50,
+  "unique_template_families": 1348,
+  "distributions": {
+    "intent": {
+      "refund_request": 800,
+      "complaint": 2600,
+      "spam": 350,
+      "order_inquiry": 850,
+      "praise": 600,
+      "out_of_domain": 350,
+      "negotiating": 450
+    },
+    "category": {
+      "refunds": 950,
+      "payments": 600,
+      "spam": 350,
+      "orders": 1300,
+      "account": 600,
+      "returns": 500,
+      "products": 650,
+      "ood": 350,
+      "offers": 550,
+      "None": 150
+    },
+    "urgency": {
+      "low": 3339,
+      "medium": 1840,
+      "high": 821
+    },
+    "sentiment": {
+      "negative": 2669,
+      "neutral": 2657,
+      "positive": 674
+    },
+    "language_mix": {
+      "english_dominant": 894,
+      "balanced": 4101,
+      "hindi_dominant": 1005
+    }
+  }
+}
