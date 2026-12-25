@@ -12,6 +12,14 @@ Type a fictional message such as “refund ka current status kya hai” to get a
 
 The Render static site needs no keys or backend. Run `python -m http.server 8000 --directory demo` for a local preview. After installing this package, `python tools/export_demo.py` rebuilds the browser data from the fixed split and reports. Run `node --test tools/demo.test.mjs` to check isolation and classification. The full training and serving components keep their SETU and VAHAAN identifiers for reproducibility.
 
+### Browser evaluation
+
+The browser baseline matched all three routing fields on **557 of 600** synthetic test messages, including 579 correct intents, 570 correct categories and 566 correct issue types. All 600 received predictions. This narrower task does not test ten-field generation. The synthetic phrasing is repetitive and likely easier than real traffic. [Raw counts](reports/browser.json) can be reproduced without sending messages to a server.
+
+```bash
+python tools/export_demo.py --test-rows | node tools/evaluate_browser.mjs
+```
+
 ## Model pipeline
 
 SETU turns a Hinglish or English e-commerce support message into one validated

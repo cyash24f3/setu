@@ -1,4 +1,5 @@
 """Build the browser-only BoliDesk release using the exact recorded split."""
+import argparse
 import json
 from pathlib import Path
 
@@ -8,11 +9,14 @@ from setu.data.split import group_aware_split
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def export() -> None:
+def export(evaluate: bool = False) -> None:
     splits = group_aware_split(generate_dataset())
     train = splits["train"]
     test = {item.id: item for item in splits["test"]}
     assert len(train) == 4800 and len(test) == 600
+    if evaluate:
+        print(json.dumps([[r.text, r.intent, r.category, r.issue_type] for r in test.values()]))
+        return
     cases = {}
     for release in ("q8", "q4km"):
         report = ROOT / f"reports/qwen35_2b_{release}_equivalence_50.json"
@@ -44,4 +48,6 @@ def export() -> None:
 
 
 if __name__ == "__main__":
-    export()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test-rows", action="store_true")
+    export(parser.parse_args().test_rows)

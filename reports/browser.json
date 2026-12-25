@@ -1,0 +1,8 @@
+{
+  "test_rows": 600,
+  "abstentions": 0,
+  "intent_correct": 579,
+  "category_correct": 570,
+  "issue_correct": 566,
+  "all_three_correct": 557
+}

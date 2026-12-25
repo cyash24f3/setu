@@ -20,6 +20,7 @@ jobs:
       - run: pytest
       - run: python tools/export_demo.py && git diff --exit-code demo/data.json
       - run: node --test tools/demo.test.mjs
+      - run: python tools/export_demo.py --test-rows | node tools/evaluate_browser.mjs | diff - reports/browser.json
       - run: setu generate
       - run: setu validate
       - run: setu prepare

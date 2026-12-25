@@ -1,6 +1,11 @@
 import { buildIndex } from "./model.mjs";
 const $ = (id) => document.getElementById(id);
-const human = (s) => (s == null ? "—" : s.replaceAll("_", " "));
+const human = (s) =>
+  s == null
+    ? "—"
+    : s
+        .replaceAll("_", " ")
+        .replace(/\b(upi|otp|emi|cod|ood)\b/g, (m) => m.toUpperCase());
 const el = (tag, text) => {
   const e = document.createElement(tag);
   e.textContent = text;

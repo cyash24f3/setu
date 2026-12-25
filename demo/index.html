@@ -181,8 +181,17 @@ Mujhe help chahiye, refund ka current status kya hai?</textarea>
           <div>All fields correct<strong>46.67%</strong></div>
         </div>
         <p class="note">
-          Recorded on 600 held-out synthetic messages. The browser classifier
-          and the 50-case portability comparison have separate evaluations.
+          Recorded on 600 held-out synthetic messages. The 50-case portability
+          comparison uses a different runtime.
+        </p>
+        <p class="note">
+          <b>Browser baseline</b> · On the same synthetic test split, 557 of 600
+          predictions matched all three routing fields. This smaller task
+          excludes the other seven fields.
+          <a
+            href="https://github.com/cyash24f3/setu/blob/HEAD/reports/browser.json"
+            >See counts ↗</a
+          >
         </p>
       </section>
     </main>

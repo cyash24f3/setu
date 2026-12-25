@@ -79,10 +79,11 @@ dt,
 h1 {
   font-size: clamp(34px, 4.2vw, 54px);
   line-height: 1.08;
-  letter-spacing: -0.054em;
+  letter-spacing: -0.041em;
   margin: 13px 0;
 }
 em {
+  margin-left: 0.05em;
   color: #5436b4;
   font-family: Georgia, serif;
 }
