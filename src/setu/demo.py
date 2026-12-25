@@ -67,12 +67,12 @@ def launch_demo(
         font-size: .8rem; letter-spacing: .08em;
     }
     """
-    with gr.Blocks(title="SETU") as app:
+    with gr.Blocks(title="BoliDesk") as app:
         gr.HTML(
             """
             <section class="setu-hero">
               <span class="setu-pill">LOCAL · HINGLISH · STRUCTURED AI</span>
-              <h1>SETU</h1>
+              <h1>BoliDesk</h1>
               <p>Turn one support message into a strict, explainable ten-field record.</p>
             </section>
             """
@@ -96,7 +96,7 @@ def launch_demo(
                 )
             with gr.Column(scale=6):
                 status = gr.Markdown("Ready. No customer data leaves this machine.")
-                result = gr.JSON(label="Validated SETU output", open=True)
+                result = gr.JSON(label="Validated BoliDesk output", open=True)
         gr.Markdown(
             f"**Model:** `{model_id}`  \n"
             f"**Adapter:** `{adapter_path or 'none — base model'}`  \n"

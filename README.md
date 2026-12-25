@@ -1,4 +1,18 @@
-# SETU
+# BoliDesk · Hinglish support lab
+
+**[Try the browser app](https://bolidesk.onrender.com)** · [Model results](reports/RESULTS.md) · [Run the model service](https://github.com/cyash24f3/vaahan)
+
+Type a fictional message such as “refund ka current status kya hai” to get a routing suggestion and inspect the nearest training example. Open **Compare Qwen runs** to examine every field of the Q4 and Q8 outputs beside the reference label, including rejected outputs.
+
+| Mode | Computation | Data |
+| --- | --- | --- |
+| Browser classifier | Live TF-IDF retrieval and nine-neighbor voting, in this tab | 4,800 synthetic training messages |
+| Release comparison | Recorded Qwen3.5-2B outputs from two quantizations | 50 held-out cases |
+| Full model | MLX locally or llama.cpp through the companion service | Ten-field model output |
+
+The Render static site needs no keys or backend. Run `python -m http.server 8000 --directory demo` for a local preview. After installing this package, `python tools/export_demo.py` rebuilds the browser data from the fixed split and reports. Run `node --test tools/demo.test.mjs` to check isolation and classification. The full training and serving components keep their SETU and VAHAAN identifiers for reproducibility.
+
+## Model pipeline
 
 SETU turns a Hinglish or English e-commerce support message into one validated
 JSON object. It is a compact, local-first portfolio project for learning the
@@ -43,7 +57,8 @@ Requirements: Apple-silicon Mac, Python 3.12, and enough free disk space for
 the selected model. The 2B path is the default.
 
 ```bash
-cd /Users/cyash/PROJECTS/setu-v2
+git clone https://github.com/cyash24f3/setu.git
+cd setu
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip

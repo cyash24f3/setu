@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: bolidesk
+    runtime: static
+    buildCommand: node --test tools/demo.test.mjs
+    staticPublishPath: ./demo

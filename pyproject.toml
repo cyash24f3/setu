@@ -25,6 +25,7 @@ mlx = [
 tracking = ["wandb>=0.22,<0.30"]
 demo = ["gradio>=5,<7"]
 dev = [
+  "transformers>=4.57,<6",
   "mypy>=1.13,<2",
   "pytest>=8.3,<10",
   "pytest-cov>=6,<8",

@@ -18,6 +18,8 @@ jobs:
       - run: ruff format --check src tests
       - run: mypy
       - run: pytest
+      - run: python tools/export_demo.py && git diff --exit-code demo/data.json
+      - run: node --test tools/demo.test.mjs
       - run: setu generate
       - run: setu validate
       - run: setu prepare

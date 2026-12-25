@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BoliDesk · Hinglish support lab</title>
+    <meta
+      name="description"
+      content="Classify Hinglish and English support requests in your browser and compare two recorded Qwen releases on 50 examples."
+    />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"
+          ><img src="icon.svg" width="38" alt="" />BoliDesk</a
+        ><a href="#results">Evaluation</a
+        ><a href="https://github.com/cyash24f3/setu">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <div class="kicker">
+            Hinglish + English &nbsp; / &nbsp; Support lab
+          </div>
+          <h1>What does the customer <em>need?</em></h1>
+          <p>
+            Try a support message, then inspect how the model handles mixed
+            language, spelling and missing details.
+          </p>
+        </div>
+        <svg viewBox="0 0 260 120" aria-hidden="true">
+          <g transform="rotate(-7 100 55)">
+            <rect
+              x="10"
+              y="10"
+              width="146"
+              height="75"
+              rx="25"
+              fill="#e0d8ff"
+            />
+            <path d="M30 73v28l32-26" fill="#e0d8ff" />
+            <path
+              d="M34 48v-6m12 20V30m12 39V22m12 33V37m12 22V31m12 40V20m12 36V34m12 16v-9"
+              stroke="#5841b2"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </g>
+          <g transform="rotate(7 190 78)">
+            <rect
+              x="132"
+              y="37"
+              width="118"
+              height="66"
+              rx="23"
+              fill="#c5f19e"
+            />
+            <path d="M226 98v20l-28-20" fill="#c5f19e" />
+            <path
+              d="M163 70h1m26 0h1m26 0h1"
+              stroke="#28583c"
+              stroke-width="11"
+              stroke-linecap="round"
+            />
+          </g>
+        </svg>
+      </section>
+      <div class="tabs">
+        <button aria-pressed="true" id="try">Try a message</button
+        ><button aria-pressed="false" id="compare">Compare Qwen runs</button>
+      </div>
+      <div id="status" role="status">Loading the training index…</div>
+      <div id="desk" hidden>
+        <div id="live" class="grid">
+          <form id="form" class="paper">
+            <div class="line">
+              <label for="message">Customer message</label
+              ><small id="counter"></small>
+            </div>
+            <textarea
+              required
+              minlength="3"
+              maxlength="600"
+              id="message"
+              rows="5"
+            >
+Mujhe help chahiye, refund ka current status kya hai?</textarea>
+            <div class="chips">
+              <button type="button">Payment failed</button
+              ><button type="button">Late delivery</button
+              ><button type="button">Refund status</button>
+            </div>
+            <div class="line action">
+              <button type="reset" class="quiet">Clear</button
+              ><button class="primary">Analyze message →</button>
+            </div>
+            <p class="note">
+              Text stays in this tab. Use fictional examples in English or
+              Romanized Hindi.
+            </p>
+          </form>
+          <section class="paper output">
+            <div class="line">
+              <h2>Routing suggestion</h2>
+              <span class="tag">Browser model</span>
+            </div>
+            <div id="prediction" aria-live="polite"></div>
+          </section>
+        </div>
+        <div id="records" hidden class="grid">
+          <aside class="paper">
+            <span class="tag">Recorded inference</span>
+            <h2>50 held-out scenarios</h2>
+            <label for="case">Choose a message</label
+            ><select id="case"></select>
+            <blockquote id="quote"></blockquote>
+            <div class="line">
+              <button id="prev">← Previous</button
+              ><button id="next">Next →</button>
+            </div>
+            <p class="note">
+              The same adapter ran against two quantized Qwen3.5-2B base models.
+              Orange cells differ from the synthetic label. A rejected record
+              failed validation.
+            </p>
+            <button id="download">Download case ↓</button>
+          </aside>
+          <section class="paper compare">
+            <h2>Field comparison</h2>
+            <p id="delta"></p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Reference</th>
+                    <th>Q4_K_M</th>
+                    <th>Q8_0</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+      <details>
+        <summary>How the browser classifier works</summary>
+        <p>
+          The browser builds a word and character trigram TF-IDF index from
+          4,800 synthetic training messages. Nine nearest neighbors vote on the
+          intent, category and issue. Weak matches can return no suggestion.
+          Similarity measures shared features. It does not give a probability of
+          correctness.
+        </p>
+        <p>
+          The comparison tab shows saved Qwen outputs. To run the full ten-field
+          model on new messages, use the
+          <a href="https://github.com/cyash24f3/vaahan"
+            >local inference service ↗</a
+          >.
+        </p>
+      </details>
+      <section id="results">
+        <div class="line">
+          <h2>Qwen3.5-2B · MLX adapter</h2>
+          <a
+            href="https://github.com/cyash24f3/setu/blob/HEAD/reports/RESULTS.md"
+            >Full report ↗</a
+          >
+        </div>
+        <div class="stats">
+          <div>Intent accuracy<strong>94.33%</strong></div>
+          <div>Schema valid<strong>96.33%</strong></div>
+          <div>Language mix<strong>68.50%</strong></div>
+          <div>All fields correct<strong>46.67%</strong></div>
+        </div>
+        <p class="note">
+          Recorded on 600 held-out synthetic messages. The browser classifier
+          and the 50-case portability comparison have separate evaluations.
+        </p>
+      </section>
+    </main>
+    <footer>
+      Yash Chavan
+      <a href="https://github.com/cyash24f3/vaahan">Serving code ↗</a>
+    </footer>
+  </body>
+</html>
