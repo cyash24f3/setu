@@ -59,7 +59,7 @@ strict = true
 packages = ["setu"]
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "gradio.*", "mlx.*"]
+module = ["sklearn.*", "gradio.*", "mlx.*", "mlx_lm.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
