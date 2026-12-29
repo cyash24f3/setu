@@ -120,5 +120,4 @@ coverage and must never be presented as a full test result.
 A real service would add a versioned HTTP API, authentication, rate limiting,
 PII redaction, request tracing, a model registry, canary deployment, drift
 monitoring, human review, safe fallbacks, and a separate response-generation
-or action layer. Adding these now would make the internship codebase harder to
-understand without improving the core learning signal.
+or action layer.

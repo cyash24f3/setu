@@ -52,7 +52,7 @@ normalized duplicates. Splits keep template families isolated.
 - Learning structured-output fine-tuning.
 - Comparing a small rule baseline, base model, and LoRA adapters.
 - Testing local MLX workflows on Apple silicon.
-- Portfolio demonstration and educational error analysis.
+- Error analysis on synthetic support messages.
 
 ## Out-of-scope uses
 

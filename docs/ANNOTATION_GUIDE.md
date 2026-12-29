@@ -132,7 +132,7 @@ then regenerate the data if the contract changes.
 
 ## Adjudication and quality reporting
 
-For a stronger portfolio claim, have a second fluent Hinglish speaker
+Ask a second fluent Hinglish speaker to
 independently review a subset. Compare exact agreement and per-field agreement.
 Resolve disagreements using this guide and record the decision. Only then
 change `review_status` from `synthetic_validated` to a human-review status.
