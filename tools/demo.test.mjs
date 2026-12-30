@@ -76,3 +76,91 @@ test("All five systems have the same denominators and valid scores", () => {
     }
   }
 });
+import { buildRouter, decide } from "../demo/router.mjs";
+const loadDeskFile = (name) =>
+  JSON.parse(
+    readFileSync(new URL("../demo/" + name + ".json", import.meta.url)),
+  );
+const route = buildRouter(data, linear, loadDeskFile("router"));
+const gate = (t, m) => decide(route(t, m), loadDeskFile("policy").threshold);
+test("UPI double debits with a cancellation veto are held for verification", () => {
+  for (const text of [
+    "Paise do baar kat gaye UPI se, please check karo. Order cancel mat karna.",
+    "UPI se 2 br pse kt gye, ordr cncl mt krna",
+    "Don't cancel my order. I was charged twice on UPI.",
+    "UPI से दो बार पैसे कट गए, ऑर्डर रद्द मत करना।",
+  ]) {
+    for (const mode of ["svm", "knn"]) {
+      const r = gate(text, mode);
+      assert.equal(r.review, true, text);
+      assert.equal(r.record?.issue_type, "duplicate_charge", text);
+      assert.equal(r.record?.category, "payments");
+      assert.equal(r.record?.payment_method, "upi");
+      assert.equal(r.record?.resolution_requested, "none");
+    }
+  }
+});
+test("Negation, explicit events and independent issues", () => {
+  for (const text of [
+    "Order cancel mat karna",
+    "Don't cancel my order",
+    "Order cancel nahi hua",
+    "I was not charged twice by UPI",
+    "card se do baar paise nahi kate",
+    "xyzzyz 98765",
+  ]) {
+    const r = gate(text);
+    assert.equal(r.review, true, text);
+    assert.equal(r.record, null, text);
+  }
+  assert.equal(
+    gate("card se double paise kat gaye").record.issue_type,
+    "card_charged_twice",
+  );
+  assert.equal(
+    gate("Mera order apne aap cancel ho gaya").record.issue_type,
+    "order_cancelled",
+  );
+  assert.equal(
+    gate("UPI payment fail ho rahi hai, order cancel mat karna").record
+      .issue_type,
+    "upi_failed",
+  );
+  assert.equal(
+    gate("Please don't cancel my order, when will it arrive?").record
+      .issue_type,
+    "expected_delivery",
+  );
+  assert.equal(
+    gate("Refund mat karo sirf replacement chahiye").record
+      .resolution_requested,
+    "replacement",
+  );
+  assert.equal(
+    gate("UPI payment fail hua aur product damaged hai").review,
+    true,
+  );
+  assert.equal(
+    gate("UPI payment fail hua aur product damaged hai").record,
+    null,
+  );
+  const low = decide({ review: false, margin: 0.1 }, 0.2);
+  assert.equal(low.review, true);
+  assert.equal(decide({ review: true, margin: 3 }, 0.2).review, true);
+});
+test("A greeting or resolved debit should not create an actionable issue", () => {
+  for (const t of [
+    "hello support",
+    "Hi team",
+    "please help",
+    "Gpay se double paise kate the, ab refund mil gaya",
+  ]) {
+    const decision = gate(t);
+    assert.equal(decision.review, true, t);
+    assert.equal(decision.record, null, t);
+  }
+  assert.equal(
+    gate("Cancel mat karo, delivery kab hogi").record.issue_type,
+    "expected_delivery",
+  );
+});

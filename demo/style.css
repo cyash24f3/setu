@@ -745,3 +745,42 @@ footer.wrap {
     flex-wrap: wrap;
   }
 }
+#queue {
+  margin-top: 16px;
+  padding: 16px;
+}
+#queue summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+#pending {
+  max-height: 310px;
+  overflow: auto;
+  padding-left: 25px;
+}
+#pending li {
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  font-size: 14px;
+}
+#pending button,
+.warn button {
+  margin: 4px 0 4px 8px;
+  background: var(--paper);
+}
+#startBlind {
+  margin-top: 18px;
+}
+#saveProgress {
+  margin-top: 12px;
+}
+#source {
+  font-weight: 600;
+  color: var(--ink);
+}
+#metrics > p {
+  margin: 18px 0;
+}
+.switch {
+  flex-wrap: wrap;
+}

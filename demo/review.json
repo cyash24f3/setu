@@ -1,0 +1,602 @@
+[
+  {
+    "id": "field-001",
+    "text": "Pickup ho gaya, any update on my refund now?"
+  },
+  {
+    "id": "field-002",
+    "text": "Refund baad mein, first tell me when you will collect my return"
+  },
+  {
+    "id": "field-003",
+    "text": "Order nahi puch raha, what's the weather like in Pune today?"
+  },
+  {
+    "id": "field-004",
+    "text": "Dabba khola toh cup ke teen tukde mile"
+  },
+  {
+    "id": "field-005",
+    "text": "Sahi password daal raha hu phir bhi andar kyu nahi jaane de raha?"
+  },
+  {
+    "id": "field-006",
+    "text": "मेरी shipment अभी कहाँ है? tracking दिखाओ"
+  },
+  {
+    "id": "field-007",
+    "text": "No refund please, bas replacement chahiye"
+  },
+  {
+    "id": "field-008",
+    "text": "oven ki wrnty kitne din tk h"
+  },
+  {
+    "id": "field-009",
+    "text": "aadha rfnd aya h pura ni mila"
+  },
+  {
+    "id": "field-010",
+    "text": "Card ka issue solve ho gaya but my order got cancelled. Refund me"
+  },
+  {
+    "id": "field-011",
+    "text": "Rakam lautane ki baat hui thi uska kya hua zara dekhoge?"
+  },
+  {
+    "id": "field-012",
+    "text": "No shopping required, ghar baithe earn daily, join our team"
+  },
+  {
+    "id": "field-013",
+    "text": "cod ka optn hi ni aa rha h"
+  },
+  {
+    "id": "field-014",
+    "text": "crdt card se 2 br paise kt gye yr"
+  },
+  {
+    "id": "field-015",
+    "text": "glt adrs pe ja rha h mera prcl"
+  },
+  {
+    "id": "field-016",
+    "text": "acct m phn nmbr bdlna h bhai"
+  },
+  {
+    "id": "field-017",
+    "text": "Don't change my email, phone number update kaise karu?"
+  },
+  {
+    "id": "field-018",
+    "text": "Don't cancel #162829, it's two days late already. Kab aayega?"
+  },
+  {
+    "id": "field-019",
+    "text": "Pincode update ho gaya but COD is still disabled, why?"
+  },
+  {
+    "id": "field-020",
+    "text": "Return nahi karna, how do I claim warranty on this monitor?"
+  },
+  {
+    "id": "field-021",
+    "text": "Naya fan chalate hi ruk jata hai hawa aa hi nahi rahi"
+  },
+  {
+    "id": "field-022",
+    "text": "Tracking works now but delivery is four days overdue, aaj hi update do"
+  },
+  {
+    "id": "field-023",
+    "text": "मेरे order पर मकान नंबर गलत लगा है"
+  },
+  {
+    "id": "field-024",
+    "text": "Aaj raat baarish hogi kya chhat pe kapde hain"
+  },
+  {
+    "id": "field-025",
+    "text": "kl ka mosam ksa rhega bhai"
+  },
+  {
+    "id": "field-026",
+    "text": "Complaint close ho gayi but I still need a replacement please"
+  },
+  {
+    "id": "field-027",
+    "text": "Refund nahi chahiye, lamp arrived cracked. Please replace it"
+  },
+  {
+    "id": "field-028",
+    "text": "UPI payment done, ab order processing pe hai ya ready?"
+  },
+  {
+    "id": "field-029",
+    "text": "Bina bataye hi ek din pehle pahucha diya dil khush kar diya"
+  },
+  {
+    "id": "field-030",
+    "text": "कोई नया coupon लगा दो इस बार"
+  },
+  {
+    "id": "field-031",
+    "text": "mera odr cnfrm hua kya bhai"
+  },
+  {
+    "id": "field-032",
+    "text": "OTP comes fine, still can't sign in yaar"
+  },
+  {
+    "id": "field-033",
+    "text": "shirt ka sz glt aya h"
+  },
+  {
+    "id": "field-034",
+    "text": "Don't cancel the return, pickup wala kab aa raha hai?"
+  },
+  {
+    "id": "field-035",
+    "text": "refund की बात कहाँ तक पहुँची है?"
+  },
+  {
+    "id": "field-036",
+    "text": "Parcel aa gaya thanks, will it rain tomorrow by the way?"
+  },
+  {
+    "id": "field-037",
+    "text": "Iski jagah isi ka naya piece bhej sakte ho kya?"
+  },
+  {
+    "id": "field-038",
+    "text": "cpn code bhej do pls bhai"
+  },
+  {
+    "id": "field-039",
+    "text": "मेरा parcel किस तारीख को आएगा?"
+  },
+  {
+    "id": "field-040",
+    "text": "Payment ho gaya, now when can I expect delivery for ORD836215?"
+  },
+  {
+    "id": "field-041",
+    "text": "Kayi baar bhejne ko bola par phone pe OTP ka ek bhi sandes nahi aaya"
+  },
+  {
+    "id": "field-042",
+    "text": "Order cancel mat karo, the shipping address on it is wrong"
+  },
+  {
+    "id": "field-043",
+    "text": "Address confusion sorted, delivery bhaiya was very patient, thank you"
+  },
+  {
+    "id": "field-044",
+    "text": "Colour is fine but jeans are two sizes small. Exchange karo"
+  },
+  {
+    "id": "field-045",
+    "text": "card से दो बार कटे, एक बार के पैसे वापस करो"
+  },
+  {
+    "id": "field-046",
+    "text": "Installation done, ab fridge ki warranty register kaise karu?"
+  },
+  {
+    "id": "field-047",
+    "text": "Return ho gaya but they refunded only part of it. Reason?"
+  },
+  {
+    "id": "field-048",
+    "text": "Koi chalne wala coupon milega pehli baar le raha hu"
+  },
+  {
+    "id": "field-049",
+    "text": "No complaint yaar, the courier was so helpful today!"
+  },
+  {
+    "id": "field-050",
+    "text": "I don't want a refund, tracking update bhej do"
+  },
+  {
+    "id": "field-051",
+    "text": "laptop मिला लेकिन साथ में adapter नहीं मिला"
+  },
+  {
+    "id": "field-052",
+    "text": "मेरे पते पे COD क्यों नहीं मिलता?"
+  },
+  {
+    "id": "field-053",
+    "text": "rfnd done bta rha pr bank m kuch nhi aya"
+  },
+  {
+    "id": "field-054",
+    "text": "Cancel mat karo, just tell me when my order will arrive"
+  },
+  {
+    "id": "field-055",
+    "text": "refund पूरा लिखा है लेकिन बैंक में पैसे नहीं आए"
+  },
+  {
+    "id": "field-056",
+    "text": "कल का weather कैसा रहेगा बताना"
+  },
+  {
+    "id": "field-057",
+    "text": "UPI pe 2 baar pese kt gye h, ordr cncl mt krna"
+  },
+  {
+    "id": "field-058",
+    "text": "tablet isn't broken, bas box se stylus missing hai"
+  },
+  {
+    "id": "field-059",
+    "text": "Somvaar bola tha aaj budh hai, dabba ab tak nahi aaya kab milega?"
+  },
+  {
+    "id": "field-060",
+    "text": "dusri site pe ssta h same rate lga do"
+  },
+  {
+    "id": "field-061",
+    "text": "refund दो हफ्ते से अटका है, आज ही पैसे वापस दो"
+  },
+  {
+    "id": "field-062",
+    "text": "Order ki tension chhodo, earn cash daily with our new part time job"
+  },
+  {
+    "id": "field-063",
+    "text": "rfnd ka updte milega kya #528610"
+  },
+  {
+    "id": "field-064",
+    "text": "Email fix ho gaya, still no OTP after six tries, need access immediately"
+  },
+  {
+    "id": "field-065",
+    "text": "Order cancelled last month, refund says complete, bank mein kuch nahi. Update today please"
+  },
+  {
+    "id": "field-066",
+    "text": "lgn ni ho rha sahi paswrd pe b"
+  },
+  {
+    "id": "field-067",
+    "text": "ordr kb tk aayga bta do"
+  },
+  {
+    "id": "field-068",
+    "text": "Parcel finally aa gaya but sandals are too tight, please replace"
+  },
+  {
+    "id": "field-069",
+    "text": "Address add kar diya, any voucher code I can use before checkout?"
+  },
+  {
+    "id": "field-070",
+    "text": "Cashback nahi chahiye, can you share a coupon code instead?"
+  },
+  {
+    "id": "field-071",
+    "text": "आधा ही refund मिला, बाकी पैसे भी वापस भेजो"
+  },
+  {
+    "id": "field-072",
+    "text": "Paise bharte bharte gol chakkar hi ghoomta hai fir time khatam likh deta"
+  },
+  {
+    "id": "field-073",
+    "text": "Login ho gaya. How can I switch to my new mobile number?"
+  },
+  {
+    "id": "field-074",
+    "text": "Is kettle ki guarantee kab tak chalegi kaise pata lagau?"
+  },
+  {
+    "id": "field-075",
+    "text": "jacket बहुत छोटी है बड़ी वाली भेजो"
+  },
+  {
+    "id": "field-076",
+    "text": "इसी की नई copy भेज दो बदले में"
+  },
+  {
+    "id": "field-077",
+    "text": "Delivery issue sorted, why was my card debited twice?"
+  },
+  {
+    "id": "field-078",
+    "text": "ordr khud se cncl ho gya h"
+  },
+  {
+    "id": "field-079",
+    "text": "I never asked you to cancel #671819, par ab cancelled dikha raha"
+  },
+  {
+    "id": "field-080",
+    "text": "mixer चालू करते ही बंद हो जाता है"
+  },
+  {
+    "id": "field-081",
+    "text": "पैसे देते वक्त screen अटक गई फिर timeout आ गया"
+  },
+  {
+    "id": "field-082",
+    "text": "watch k box m strap hi ni tha"
+  },
+  {
+    "id": "field-083",
+    "text": "Dabbe me camera to hai lekin saath wali taar gayab hai"
+  },
+  {
+    "id": "field-084",
+    "text": "Don't cancel, just confirm if ORD771282 has been packed ab tak"
+  },
+  {
+    "id": "field-085",
+    "text": "Parcel bhi late hai but wallet got charged twice, pehle ye dekho"
+  },
+  {
+    "id": "field-086",
+    "text": "No replacement please, refund ka status batao"
+  },
+  {
+    "id": "field-087",
+    "text": "trckng id de skte ho kya #346890"
+  },
+  {
+    "id": "field-088",
+    "text": "dlvry ekdm tym pe thi thnx ji"
+  },
+  {
+    "id": "field-089",
+    "text": "rplcmnt bhej do pls isi ka"
+  },
+  {
+    "id": "field-090",
+    "text": "Bhai ek hi bill tha UPI pe do dafa rakam kat gayi, cancel bilkul mat karna"
+  },
+  {
+    "id": "field-091",
+    "text": "Purana sim band ho gaya naye mobile number ko kaise jodu?"
+  },
+  {
+    "id": "field-092",
+    "text": "Delivery date works, ab competitor ka price match kar sakte ho?"
+  },
+  {
+    "id": "field-093",
+    "text": "Installation done but speaker has no sound. Kya karu?"
+  },
+  {
+    "id": "field-094",
+    "text": "Maine bada mangaya tha kurta itna chhota hai ki chadhta hi nahi"
+  },
+  {
+    "id": "field-095",
+    "text": "दूसरे seller का rate कम है उतने में दोगे?"
+  },
+  {
+    "id": "field-096",
+    "text": "Not asking for a coupon, why did I get only half my refund yaar?"
+  },
+  {
+    "id": "field-097",
+    "text": "Hafte bhar se refund atka pada hai aur kitna intezar karu?"
+  },
+  {
+    "id": "field-098",
+    "text": "refnd pndng dikha rha 5 din se"
+  },
+  {
+    "id": "field-099",
+    "text": "upi pymnt fl ho rhi h firse yrr"
+  },
+  {
+    "id": "field-100",
+    "text": "rtrn pkup kb hoga 3 din hogye"
+  },
+  {
+    "id": "field-101",
+    "text": "pymnt page atak gya h timeout aa rha"
+  },
+  {
+    "id": "field-102",
+    "text": "router की warranty कब तक है?"
+  },
+  {
+    "id": "field-103",
+    "text": "Wapas le jaane ka din nikal gaya koi lene nahi aaya kab aaoge?"
+  },
+  {
+    "id": "field-104",
+    "text": "No coupon, can you match the other site's price bhai?"
+  },
+  {
+    "id": "field-105",
+    "text": "अपने आप order रद्द क्यों हो गया?"
+  },
+  {
+    "id": "field-106",
+    "text": "UPI nahi karna, how do I enable cash on delivery?"
+  },
+  {
+    "id": "field-107",
+    "text": "dlvry ki dt nkl gyi ab tk nhi aya"
+  },
+  {
+    "id": "field-108",
+    "text": "अपना phone number कहाँ से बदलूँ?"
+  },
+  {
+    "id": "field-109",
+    "text": "Login ab theek hai but GPay payment failed, please return my money"
+  },
+  {
+    "id": "field-110",
+    "text": "Order cancel nahi chahiye, refund just the second card charge please"
+  },
+  {
+    "id": "field-111",
+    "text": "Apne parcel ko raste me kaise dekh sakta hu, koi link milega?"
+  },
+  {
+    "id": "field-112",
+    "text": "I reset the password already, ab bhi account nahi khulta. What next?"
+  },
+  {
+    "id": "field-113",
+    "text": "Don't refund me, keyboard keys are dead. Naya bhejo"
+  },
+  {
+    "id": "field-114",
+    "text": "इतनी जल्दी delivery मिली मज़ा आ गया"
+  },
+  {
+    "id": "field-115",
+    "text": "Ek hi swipe kiya tha phir card pe do baar debit kaise hua bhai"
+  },
+  {
+    "id": "field-116",
+    "text": "कल delivery थी अब तक नहीं आई। कब आएगी?"
+  },
+  {
+    "id": "field-117",
+    "text": "Don't place a new order, my refund is still pending. Paise wapas karo"
+  },
+  {
+    "id": "field-118",
+    "text": "Paanch sau diye the teen sau laute baaki ke do sau bhi wapas bhejo"
+  },
+  {
+    "id": "field-119",
+    "text": "Don't cancel my order, why does UPI keep declining?"
+  },
+  {
+    "id": "field-120",
+    "text": "घर बैठे कमाओ आज ही join करो"
+  },
+  {
+    "id": "field-121",
+    "text": "Roz ghar baithe mota paisa kamao abhi humse jud jao"
+  },
+  {
+    "id": "field-122",
+    "text": "Address fix ho gaya. Where can I track it now?"
+  },
+  {
+    "id": "field-123",
+    "text": "charger chl hi ni rha h"
+  },
+  {
+    "id": "field-124",
+    "text": "Aap bol rahe paise bhej diye, mere khaate me ek rupiya bhi nahi aaya"
+  },
+  {
+    "id": "field-125",
+    "text": "Delivery late thi but mirror arrived shattered. Paise wapas karo"
+  },
+  {
+    "id": "field-126",
+    "text": "PhonePe pe laal cross aa raha hai har dafa paise bhejte hue"
+  },
+  {
+    "id": "field-127",
+    "text": "दो बार पैसे कट गए UPI से। मेरा ऑर्डर रद्द मत करना।"
+  },
+  {
+    "id": "field-128",
+    "text": "Mere yahan samaan lete waqt cash dena hai COD kyu hata diya?"
+  },
+  {
+    "id": "field-129",
+    "text": "Card declined nahi hai, checkout timed out. What do I do?"
+  },
+  {
+    "id": "field-130",
+    "text": "Payment done but order shows old address abhi bhi, how to correct?"
+  },
+  {
+    "id": "field-131",
+    "text": "ghr se paise kmao aaj hi join kro"
+  },
+  {
+    "id": "field-132",
+    "text": "Shaadi pe jana hai, ye samaan kis din tak pahunch jayega?"
+  },
+  {
+    "id": "field-133",
+    "text": "Maine mana bhi nahi kiya tha fir bhi mera order apne aap cancel kaise ho gaya?"
+  },
+  {
+    "id": "field-134",
+    "text": "otp ni ara phn pe resend b kia"
+  },
+  {
+    "id": "field-135",
+    "text": "Zara dekhoge dukaan wale ne mera order pakka kar diya kya?"
+  },
+  {
+    "id": "field-136",
+    "text": "Login ho raha ab, but payment screen keeps freezing mid checkout"
+  },
+  {
+    "id": "field-137",
+    "text": "Bagal ki dukaan pe kam me mil raha usi daam me de doge?"
+  },
+  {
+    "id": "field-138",
+    "text": "Password nahi bhoola, why is it rejecting every OTP?"
+  },
+  {
+    "id": "field-139",
+    "text": "Refund failed nahi hai, marked done. Why is there no credit in my bank?"
+  },
+  {
+    "id": "field-140",
+    "text": "GPay ne twice debit kar diya yaar, reverse the extra amount please"
+  },
+  {
+    "id": "field-141",
+    "text": "ये order अभी किस हालत में है, confirm हुआ?"
+  },
+  {
+    "id": "field-142",
+    "text": "UPI से पेमेंट हो ही नहीं रहा है"
+  },
+  {
+    "id": "field-143",
+    "text": "plate टूट कर आई है दूसरी भेजो"
+  },
+  {
+    "id": "field-144",
+    "text": "Replacement sorted but refund is pending abhi bhi. Any update?"
+  },
+  {
+    "id": "field-145",
+    "text": "Ghar chhod ke doosri gali ka pata laga diya parcel pe, kaise sudharu?"
+  },
+  {
+    "id": "field-146",
+    "text": "glass tuta hua aya h yr"
+  },
+  {
+    "id": "field-147",
+    "text": "OTP आता है लेकिन डालते ही गलत बता रहा है"
+  },
+  {
+    "id": "field-148",
+    "text": "पासवर्ड सही है फिर भी login क्यों नहीं होता?"
+  },
+  {
+    "id": "field-149",
+    "text": "Delivery issue solved, TV remote missing hai. How do I get it?"
+  },
+  {
+    "id": "field-150",
+    "text": "return के लिए लेने कोई नहीं आया। कब आएगा?"
+  }
+]

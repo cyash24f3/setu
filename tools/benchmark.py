@@ -154,10 +154,10 @@ def main():
         ),
     }
     if args.human:
-        from collect import Review, combine
+        from collect import Review, combine, synthetic_texts
 
         folder = args.human.parent
-        blocked = [r.text for r in generate_dataset()] + [r.text for r in datasets["shift"][0]]
+        blocked = synthetic_texts()
         reviews = [
             Review.model_validate_json(p.read_text()) for p in sorted(folder.glob("labels-*.json"))
         ]

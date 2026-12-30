@@ -1,0 +1,231 @@
+{
+  "test": {
+    "total": 600,
+    "review": 12,
+    "accepted": 588,
+    "original": {
+      "intent": 600,
+      "route": 600,
+      "exact": 501,
+      "valid": 600
+    },
+    "proposed": {
+      "intent": 599,
+      "route": 599,
+      "exact": 494,
+      "valid": 599
+    },
+    "automatic": {
+      "intent": 588,
+      "route": 588,
+      "exact": 491,
+      "valid": 588
+    },
+    "oldMs": [
+      0.812,
+      0.889
+    ],
+    "ms": [
+      0.885,
+      1.009
+    ],
+    "reasons": {
+      "Possible duplicate debit. Verify the transaction before acting.": 11,
+      "The predicted action conflicts with an explicit instruction.": 1
+    }
+  },
+  "shift": {
+    "total": 50,
+    "review": 17,
+    "accepted": 33,
+    "original": {
+      "intent": 38,
+      "route": 30,
+      "exact": 0,
+      "valid": 50
+    },
+    "proposed": {
+      "intent": 40,
+      "route": 33,
+      "exact": 5,
+      "valid": 48
+    },
+    "automatic": {
+      "intent": 28,
+      "route": 26,
+      "exact": 5,
+      "valid": 33
+    },
+    "oldMs": [
+      0.722,
+      0.817
+    ],
+    "ms": [
+      0.787,
+      0.957
+    ],
+    "reasons": {
+      "The leading routes are too close to call.": 14,
+      "Multiple active issues need a reviewer to choose the main request.": 1,
+      "Possible duplicate debit. Verify the transaction before acting.": 1,
+      "Confirm the payment method for this issue.": 1
+    }
+  },
+  "field": {
+    "total": 150,
+    "review": 51,
+    "accepted": 99,
+    "original": {
+      "intent": 103,
+      "route": 74,
+      "exact": 4,
+      "valid": 145
+    },
+    "proposed": {
+      "intent": 110,
+      "route": 92,
+      "exact": 40,
+      "valid": 138
+    },
+    "automatic": {
+      "intent": 89,
+      "route": 75,
+      "exact": 32,
+      "valid": 99
+    },
+    "oldMs": [
+      0.767,
+      0.882
+    ],
+    "ms": [
+      0.815,
+      1.0
+    ],
+    "reasons": {
+      "The leading routes are too close to call.": 30,
+      "Possible duplicate debit. Verify the transaction before acting.": 9,
+      "Insufficient evidence for a support route.": 5,
+      "Multiple active issues need a reviewer to choose the main request.": 3,
+      "An order cancellation is not confirmed.": 2,
+      "Confirm whether a second debit actually occurred.": 1,
+      "The predicted action conflicts with an explicit instruction.": 1
+    },
+    "styles": {
+      "contrast": {
+        "total": 30,
+        "review": 8,
+        "accepted": 22,
+        "original": {
+          "intent": 26,
+          "route": 17,
+          "exact": 1,
+          "valid": 30
+        },
+        "proposed": {
+          "intent": 23,
+          "route": 17,
+          "exact": 8,
+          "valid": 26
+        },
+        "automatic": {
+          "intent": 20,
+          "route": 15,
+          "exact": 8,
+          "valid": 22
+        }
+      },
+      "conversation": {
+        "total": 30,
+        "review": 15,
+        "accepted": 15,
+        "original": {
+          "intent": 18,
+          "route": 13,
+          "exact": 0,
+          "valid": 30
+        },
+        "proposed": {
+          "intent": 18,
+          "route": 14,
+          "exact": 6,
+          "valid": 29
+        },
+        "automatic": {
+          "intent": 13,
+          "route": 11,
+          "exact": 4,
+          "valid": 15
+        }
+      },
+      "mixed_script": {
+        "total": 30,
+        "review": 11,
+        "accepted": 19,
+        "original": {
+          "intent": 20,
+          "route": 16,
+          "exact": 0,
+          "valid": 25
+        },
+        "proposed": {
+          "intent": 22,
+          "route": 20,
+          "exact": 9,
+          "valid": 24
+        },
+        "automatic": {
+          "intent": 18,
+          "route": 16,
+          "exact": 7,
+          "valid": 19
+        }
+      },
+      "multiple_clauses": {
+        "total": 30,
+        "review": 10,
+        "accepted": 20,
+        "original": {
+          "intent": 22,
+          "route": 15,
+          "exact": 3,
+          "valid": 30
+        },
+        "proposed": {
+          "intent": 22,
+          "route": 19,
+          "exact": 7,
+          "valid": 29
+        },
+        "automatic": {
+          "intent": 16,
+          "route": 14,
+          "exact": 5,
+          "valid": 20
+        }
+      },
+      "shorthand": {
+        "total": 30,
+        "review": 7,
+        "accepted": 23,
+        "original": {
+          "intent": 17,
+          "route": 13,
+          "exact": 0,
+          "valid": 30
+        },
+        "proposed": {
+          "intent": 25,
+          "route": 22,
+          "exact": 10,
+          "valid": 30
+        },
+        "automatic": {
+          "intent": 22,
+          "route": 19,
+          "exact": 8,
+          "valid": 23
+        }
+      }
+    }
+  }
+}

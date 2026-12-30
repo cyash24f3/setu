@@ -6,7 +6,19 @@ Turn English and Hinglish shopping messages into a ten-field support record. Try
 
 ![BoliDesk message desk](docs/desk.png)
 
-## Which model earns its cost?
+## When the desk asks for review
+
+Try **Double debit**. “Paise do baar kat gaye UPI se, please check karo. Order cancel mat karna.” now produces a payments complaint for a possible duplicate UPI charge. The draft stays in the review queue. The desk never cancels orders or issues refunds.
+
+The updated SVM uses word and character features, normalizes common spelling variants and checks negation and conflicting requests. A small gap between the leading routes sends the message to the same local queue. Review in the tab or export the messages before leaving. No reviewer is contacted automatically.
+
+On [150 synthetic cases](data/routing/field.jsonl) with provisional labels, correct routes rose from 74 to 92 and ten-field matches from 4 to 40, counting missing drafts as misses. The router accepted 99 messages automatically and held 51 for review. Of the accepted messages, 75 had the right intent, category and issue. The accepted set still includes 24 routing errors. The original 600-case exact score fell from 501 to 494.
+
+[Routing measurements and limitations](docs/routing.md) · [Start a blind review](https://bolidesk.onrender.com/#collect) · [Routing report](demo/routing.json)
+
+## Historical model experiments
+
+The following table describes the original classifiers before the routing update.
 
 Every system predicts intent, category, issue, urgency, sentiment, language mix, order ID, product, payment method and requested action. Exact match requires all ten. A rejection gets zero credit on every field.
 
@@ -47,6 +59,6 @@ done
 python tools/serve_desk.py --qwen
 ```
 
-Open <http://127.0.0.1:8766>. The first Qwen run downloads the pinned base model. For Google AI Studio, supply `GEMINI_API_KEY` through the process environment and start with `--gemini` or `--qwen --gemini`. Selecting Gemini requires an explicit Analyze click before the fictional message goes to Google. API usage can incur charges. Keep keys out of the browser and Git.
+Open <http://127.0.0.1:8766>. The first Qwen run downloads the pinned base model. For Google AI Studio, supply `GEMINI_API_KEY` through the process environment and start with `--gemini` or `--qwen --gemini`. Selecting Gemini requires an explicit Analyze click. The browser holds uncertain messages locally before calling either optional model. A disagreement on route or requested action goes to review. API usage can incur charges. Keep keys out of the browser and Git.
 
 [Training commands](docs/training.md) · [Experiment protocol](docs/EXPERIMENTS.md) · [Dataset](cards/DATASET_CARD.md) · [Annotation rules](docs/ANNOTATION_GUIDE.md) · [Contribute](https://bolidesk.onrender.com/#collect)

@@ -1,4 +1,4 @@
-import { buildExtractor } from "./model.mjs";
+import { buildRouter, decide } from "./router.mjs";
 const $ = (id) => document.getElementById(id);
 const human = (s) =>
   s == null
@@ -40,10 +40,36 @@ function show() {
   }
   window.scrollTo(0, 0);
 }
-function desk(data, linear) {
-  const predict = {
-    svm: buildExtractor(data, linear),
-    knn: buildExtractor(data),
+function desk(data, linear, modelData, policy, startBatch) {
+  const predict = buildRouter(data, linear, modelData);
+  const pending = new Map();
+  function renderQueue() {
+    $("queue").hidden = !pending.size;
+    $("queued").textContent = pending.size;
+    $("pending").replaceChildren();
+    for (const item of pending.values()) {
+      const li = el("li", item.text);
+      const discard = el("button", "Remove", "quiet");
+      discard.onclick = () => {
+        pending.delete(item.text);
+        if (message.value.trim() === item.text) reset();
+        renderQueue();
+      };
+      li.append(discard);
+      $("pending").append(li);
+    }
+  }
+  const packet = () => ({ kind: "queue", messages: [...pending.values()] });
+  $("exportQueue").onclick = () => download("review-queue.json", packet());
+  $("openQueue").onclick = () => {
+    const started = startBatch(packet(), (text) => {
+      pending.delete(text);
+      if (message.value.trim() === text) reset();
+      renderQueue();
+    });
+    if (started === false) return;
+    location.hash = "collect";
+    setTimeout(() => $("review").scrollIntoView(), 100);
   };
   const message = $("message"),
     first = message.defaultValue;
@@ -83,7 +109,9 @@ function desk(data, linear) {
     const current = version,
       t = performance.now();
     let result;
-    if (predict[model]) result = predict[model](text);
+    const local = ["svm", "knn"].includes(model);
+    const gate = decide(predict(text, local ? model : "svm"), policy.threshold);
+    if (local || gate.review) result = gate;
     else if (text.length >= 3) {
       output.textContent = "Reading the message…";
       try {
@@ -102,7 +130,18 @@ function desk(data, linear) {
                 : "The model is unavailable. Check the local service or choose a browser classifier.";
           return;
         }
-        result = { record: await r.json() };
+        const generated = await r.json();
+        result = { record: generated };
+        if (
+          ["intent", "category", "issue_type", "resolution_requested"].some(
+            (k) => generated[k] !== gate.record[k],
+          )
+        )
+          result = {
+            record: null,
+            review: true,
+            reason: "The proposed routes disagree.",
+          };
         if (current !== version) return;
       } catch {
         if (current === version)
@@ -111,6 +150,8 @@ function desk(data, linear) {
       }
     }
     const ms = performance.now() - t;
+    const provider =
+      !local && gate.review ? "Local review check" : names[model];
     if (!result || message.value.trim().length < 3) {
       output.replaceChildren(
         el(
@@ -120,8 +161,28 @@ function desk(data, linear) {
       );
       return;
     }
+    const warning = el(
+      "p",
+      result.review ? "Queued for review. " + result.reason : "",
+      "warn",
+    );
+    if (result.review) {
+      if (!pending.has(text))
+        pending.set(text, { id: crypto.randomUUID(), text });
+      renderQueue();
+      const link = el("button", "View queue →", "quiet");
+      link.onclick = () => {
+        $("queue").open = true;
+        $("queue").scrollIntoView({ block: "center" });
+      };
+      warning.append(" ", link);
+      if (!result.record) {
+        output.replaceChildren(warning);
+        return;
+      }
+    }
     record = result.record;
-    $("copy").disabled = false;
+    $("copy").disabled = !!result.review;
     const route = el("div", undefined, "route");
     route.append(
       el(
@@ -147,20 +208,9 @@ function desk(data, linear) {
     output.replaceChildren(
       route,
       list,
-      el(
-        "p",
-        names[model] + " · " + ms.toFixed(1) + " ms · 10 fields",
-        "credit",
-      ),
+      el("p", provider + " · " + ms.toFixed(1) + " ms · 10 fields", "credit"),
     );
-    if (predict[model] && (!result.similarity || result.similarity < 0.32))
-      output.prepend(
-        el(
-          "p",
-          "Weak match to training examples. Review the fields before use.",
-          "warn",
-        ),
-      );
+    if (result.review) output.prepend(warning);
     if (result.example)
       $("neighbor").append(
         el(
@@ -197,6 +247,7 @@ function desk(data, linear) {
           first,
           "UPI se payment fail ho rahi hai, please check karke batao.",
           "Refund ka current status kya hai? Mera order ORD728194, payment credit card se ki thi.",
+          "Paise do baar kat gaye UPI se, please check karo. Order cancel mat karna.",
         ][i];
         refresh();
       }),
@@ -268,14 +319,22 @@ function runs(cases) {
   $("prev").onclick = () => render(+select.value - 1);
   render(0);
 }
-function benchmark(data) {
+function benchmark(data, routing) {
   const buttons = document.querySelectorAll("[data-set]");
   function render(key) {
     buttons.forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.set === key),
     );
-    const { systems, n, products } = data[key],
-      entries = Object.entries(systems);
+    const {
+      total: n,
+      review,
+      accepted,
+      original,
+      proposed,
+      automatic,
+      ms,
+      oldMs,
+    } = routing[key];
     const pct = (x) => ((100 * x) / n).toFixed(1) + "%";
     const container = $("metrics");
     container.replaceChildren();
@@ -288,6 +347,68 @@ function benchmark(data) {
       box.append(el("h2", title), scroll, el("p", note, "note"));
       container.append(box);
     }
+    const ratio = (count, base) =>
+      count + " / " + base + " · " + ((100 * count) / base).toFixed(1) + "%";
+    panel(
+      "Routing decisions",
+      ["Step", "Correct route", "All ten fields", "Held for review"],
+      [
+        [
+          "Previous desk",
+          ratio(original.route, n),
+          ratio(original.exact, n),
+          "—",
+        ],
+        [
+          "New drafts · all messages",
+          ratio(proposed.route, n),
+          ratio(proposed.exact, n),
+          "—",
+        ],
+        [
+          "Accepted automatically",
+          ratio(automatic.route, accepted),
+          ratio(automatic.exact, accepted),
+          review + " / " + n,
+        ],
+      ],
+      "The route requires the correct intent, category and issue. Automatic accuracy uses only accepted messages. A held draft still needs a person to check it.",
+    );
+    panel(
+      "Workload and latency",
+      ["Policy", "Median", "95th percentile", "API calls", "Review workload"],
+      [
+        ["Previous desk", oldMs[0] + " ms", oldMs[1] + " ms", 0, "No queue"],
+        [
+          "Confidence routing",
+          ms[0] + " ms",
+          ms[1] + " ms",
+          0,
+          review + " cases · " + review / 2 + " min at 30 s each",
+        ],
+      ],
+      "Local Node timing on an M5 Air. Human time is a planning estimate and is excluded from inference latency. Neither policy sends data to a paid API.",
+    );
+    if (key === "field") {
+      container.prepend(
+        el(
+          "p",
+          "150 synthetic messages with provisional labels across 30 issues. " +
+            pct(accepted) +
+            " handled automatically. Independent review is pending.",
+        ),
+      );
+      const reasons = routing[key].reasons;
+      panel(
+        "Why messages were held",
+        ["Reason", "Cases"],
+        Object.entries(reasons),
+        "Uncertain cases stay in the current tab for review or export.",
+      );
+      return;
+    }
+    const { systems, products } = data[key],
+      entries = Object.entries(systems);
     const heads = ["Field", ...entries.map(([id]) => names[id])];
     panel(
       "Complete records",
@@ -357,7 +478,7 @@ function benchmark(data) {
     );
   }
   buttons.forEach((b) => (b.onclick = () => render(b.dataset.set)));
-  render("test");
+  render("field");
 }
 function download(name, data) {
   const a = el("a");
@@ -368,7 +489,7 @@ function download(name, data) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-function collect(schema) {
+function collect(schema, routes, payments) {
   const author = $("author"),
     form = $("review");
   let item;
@@ -400,49 +521,173 @@ function collect(schema) {
     wrap.append(input);
     $("fields").append(wrap);
   }
-  $("upload").onchange = async (e) => {
-    $("labels").hidden = true;
-    item = null;
-    try {
-      const file = e.target.files[0];
-      if (!file || file.size > 12000) throw Error();
-      const d = JSON.parse(await file.text());
-      if (
-        !d.consent ||
-        !d.author ||
-        !d.id ||
-        typeof d.text !== "string" ||
-        d.text.length < 12 ||
-        d.text.length > 600
+  const { intent, category, issue_type } = form.elements;
+  function narrow(select, values) {
+    for (const opt of select.options)
+      opt.disabled = !!opt.value && !values.has(opt.value);
+    if (select.selectedOptions[0]?.disabled) select.value = "";
+  }
+  function filterFields() {
+    const matches = routes.filter(([i]) => !intent.value || intent.value === i);
+    narrow(category, new Set(matches.map(([, c]) => String(c))));
+    narrow(
+      issue_type,
+      new Set(
+        matches
+          .filter(([, c]) => !category.value || category.value === String(c))
+          .map(([, , t]) => String(t)),
+      ),
+    );
+  }
+  intent.onchange = category.onchange = filterFields;
+  let batch, done, onDone;
+  const reviewer = form.elements.reviewer;
+  function display() {
+    const count = done.length;
+    item = batch.messages[count];
+    $("progress").textContent =
+      batch.kind === "writer"
+        ? ""
+        : count + " / " + batch.messages.length + " reviewed";
+    $("source").textContent =
+      item?.text ?? "Review complete. Your labels have been downloaded.";
+    $("labels").hidden = !item;
+    $("again").hidden = !!item;
+    $("saveLabel").textContent =
+      batch.kind === "writer"
+        ? "Download labels ↓"
+        : count + 1 === batch.messages.length
+          ? "Finish and download ↓"
+          : "Save and continue →";
+    $("saveProgress").hidden = batch.kind === "writer";
+    for (const i of $("fields").querySelectorAll("input,select")) i.value = "";
+    filterFields();
+    reviewer.readOnly = count > 0;
+  }
+  function startBatch(d, callback) {
+    if (
+      !["queue", "field", "writer"].includes(d.kind) ||
+      !Array.isArray(d.messages) ||
+      !d.messages.length ||
+      d.messages.some(
+        (m) =>
+          typeof m.text !== "string" ||
+          m.text.length < 3 ||
+          m.text.length > 600 ||
+          typeof m.id !== "string",
       )
-        throw Error();
-      item = d;
-      $("source").textContent = d.text;
-      for (const i of $("labels").querySelectorAll("input,select"))
-        i.value = "";
-      $("labels").hidden = false;
+    )
+      throw Error();
+    if (
+      batch &&
+      done.length &&
+      item &&
+      !confirm("Replace this review? Download your progress first to keep it.")
+    )
+      return false;
+    if (
+      d.completed !== undefined &&
+      (!Array.isArray(d.completed) ||
+        d.completed.length > d.messages.length ||
+        d.completed.some(
+          (entry, i) => entry.id !== d.messages[i].id || !entry.labels,
+        ) ||
+        (d.completed.length && !/^[a-zA-Z0-9_-]{2,32}$/.test(d.reviewer ?? "")))
+    )
+      throw Error();
+    batch = d;
+    done = d.completed ?? [];
+    onDone = callback;
+    reviewer.value = d.reviewer ?? "";
+    display();
+    return true;
+  }
+  $("startBlind").onclick = async () => {
+    try {
+      startBatch({ kind: "field", messages: await load("review.json") });
     } catch {
-      $("source").textContent =
-        "Choose an original message file exported from this page.";
+      $("source").textContent = "Could not load the review cases.";
     }
   };
+  $("upload").onchange = async (e) => {
+    try {
+      const file = e.target.files[0];
+      if (!file || file.size > 2000000) throw Error();
+      const d = JSON.parse(await file.text());
+      if (d.kind === "field" || d.kind === "queue") startBatch(d);
+      else if (
+        d.consent === true &&
+        typeof d.author === "string" &&
+        d.author &&
+        d.text.length >= 12
+      )
+        startBatch({ kind: "writer", messages: [d] });
+      else throw Error();
+    } catch {
+      alert("Choose a valid BoliDesk review or message file.");
+    }
+    e.target.value = "";
+  };
+  function save() {
+    download(batch.kind + "-" + reviewer.value + ".json", {
+      kind: batch.kind,
+      reviewer: reviewer.value,
+      messages: batch.messages,
+      completed: done,
+    });
+  }
+  $("saveProgress").onclick = $("again").onclick = save;
   form.onsubmit = (e) => {
     e.preventDefault();
     if (!item) return;
-    const { reviewer, ...fields } = Object.fromEntries(new FormData(form));
-    if (reviewer.toLowerCase() === item.author.toLowerCase())
+    const { reviewer: alias, ...fields } = Object.fromEntries(
+      new FormData(form),
+    );
+    if (alias.toLowerCase() === item.author?.toLowerCase())
       return alert("Please use a separate reviewer.");
     for (const key of Object.keys(fields))
       if (!fields[key].trim() || fields[key] === "null") fields[key] = null;
     for (const k of ["order_id", "product_name"])
       if (fields[k] && !item.text.includes(fields[k]))
         return alert("Copy " + label(k) + " exactly from the message.");
-    download("labels-" + item.id + "-" + reviewer + ".json", {
-      ...item,
-      reviewer,
-      labels: fields,
-    });
+    if (
+      !routes.some(
+        ([i, c, t]) =>
+          fields.intent === i &&
+          fields.category === c &&
+          fields.issue_type === t,
+      )
+    )
+      return alert(
+        "Check the combination of intent, category and issue against the annotation guide.",
+      );
+    if (
+      ["spam", "out_of_domain"].includes(fields.intent) &&
+      (fields.payment_method || fields.order_id || fields.product_name)
+    )
+      return alert("Spam and unrelated messages require empty entities.");
+    if (
+      fields.payment_method &&
+      !payments[fields.payment_method].some((k) =>
+        item.text.toLowerCase().includes(k),
+      )
+    )
+      return alert("Only label a payment method present in the message.");
+    if (batch.kind === "writer") {
+      download("labels-" + item.id + "-" + alias + ".json", {
+        ...item,
+        reviewer: alias,
+        labels: fields,
+      });
+      return;
+    }
+    done.push({ id: item.id, labels: fields });
+    onDone?.(item.text);
+    if (done.length === batch.messages.length) save();
+    display();
+    $("source").scrollIntoView({ block: "center" });
   };
+  return startBatch;
 }
 async function load(file) {
   const r = await fetch(file);
@@ -450,13 +695,20 @@ async function load(file) {
   return r.json();
 }
 try {
-  const [data, linear, stats] = await Promise.all(
-    ["data.json", "linear.json", "benchmark.json"].map(load),
+  const [data, linear, stats, model, policy, routing] = await Promise.all(
+    [
+      "data.json",
+      "linear.json",
+      "benchmark.json",
+      "router.json",
+      "policy.json",
+      "routing.json",
+    ].map(load),
   );
-  desk(data, linear);
+  const startBatch = collect(data.schema, model.routes, data.payments);
+  desk(data, linear, model, policy, startBatch);
   runs(data.cases);
-  benchmark(stats);
-  collect(data.schema);
+  benchmark(stats, routing);
   $("load").hidden = true;
   window.onhashchange = show;
   show();

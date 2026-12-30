@@ -713,3 +713,10 @@ INTENT_TARGETS: dict[Intent, int] = {
 
 def scenarios_for(intent: Intent) -> tuple[Scenario, ...]:
     return tuple(scenario for scenario in SCENARIOS if scenario.intent == intent)
+
+
+# Desk-only extensions must not change the historical 6,000-row generator or split.
+DESK_ROUTES = {
+    **{s.id: (s.intent, s.category, s.issue_type) for s in SCENARIOS},
+    "duplicate_charge": (Intent.COMPLAINT, Category.PAYMENTS, IssueType.DUPLICATE_CHARGE),
+}

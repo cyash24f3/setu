@@ -57,7 +57,8 @@ Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, p
               <div class="row examples">
                 <small>Try</small><button type="button">Late delivery</button
                 ><button type="button">UPI failure</button
-                ><button type="button">Refund</button>
+                ><button type="button">Refund</button
+                ><button type="button">Double debit</button>
               </div>
               <div class="action row">
                 <label
@@ -80,6 +81,20 @@ Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, p
               >Runs in this tab. Use fictional details only.
             </p>
             <div id="neighbor"></div>
+            <details id="queue" class="paper pad" hidden>
+              <summary>Review queue · <span id="queued"></span></summary>
+              <p class="note">
+                Only in this tab. Export before reloading. No message has been
+                sent to another person.
+              </p>
+              <ol id="pending"></ol>
+              <div class="row">
+                <button class="quiet" id="openQueue">Review here</button>
+                <button class="quiet" id="exportQueue">
+                  Export messages ↓
+                </button>
+              </div>
+            </details>
           </div>
           <article class="paper receipt">
             <div class="row">
@@ -100,7 +115,8 @@ Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, p
           </p>
         </div>
         <div class="row switch">
-          <button data-set="test">600 synthetic test cases</button
+          <button data-set="field">150 routing cases</button
+          ><button data-set="test">600 synthetic test cases</button
           ><button data-set="shift">50 unfamiliar messages</button>
         </div>
         <div id="metrics"></div>
@@ -165,8 +181,9 @@ Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, p
               ></textarea>
             </label>
             <label class="check"
-              ><input type="checkbox" required />I wrote this independently, without automation
-              or templates, and consent to its use in evaluation.</label
+              ><input type="checkbox" required />I wrote this independently,
+              without automation or templates, and consent to its use in
+              evaluation.</label
             >
             <button class="primary">Download message ↓</button>
             <p class="note">
@@ -176,8 +193,11 @@ Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, p
           </form>
           <form class="paper pad" id="review">
             <h2>Label a message</h2>
+            <button id="startBlind" class="quiet" type="button">
+              Review 150 synthetic cases →
+            </button>
             <p>
-              Choose a writer’s JSON file and follow the
+              Or open a message, queue or saved review file. Follow the
               <a
                 href="https://github.com/cyash24f3/setu/blob/main/docs/ANNOTATION_GUIDE.md"
                 >annotation guide ↗</a
@@ -189,7 +209,11 @@ Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, p
               accept=".json"
               aria-label="Message file"
             />
+            <p id="progress" class="mono"></p>
             <p id="source" role="status"></p>
+            <button type="button" id="again" class="quiet" hidden>
+              Download completed review ↓
+            </button>
             <div id="labels" hidden>
               <label
                 >Reviewer alias<input
@@ -198,7 +222,10 @@ Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, p
                   required
               /></label>
               <div id="fields"></div>
-              <button class="primary">Download labels ↓</button>
+              <button id="saveLabel" class="primary">Download labels ↓</button>
+              <button type="button" id="saveProgress" hidden class="quiet">
+                Save progress ↓
+              </button>
             </div>
           </form>
         </div>

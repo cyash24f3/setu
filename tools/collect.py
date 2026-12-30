@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from setu.data.generate import generate_dataset
 from setu.schema import DatasetRecord, SetuOutput
-from setu.taxonomy import SCENARIOS
+from setu.taxonomy import DESK_ROUTES
 
 
 class Review(BaseModel):
@@ -29,6 +29,16 @@ class Review(BaseModel):
 def normalize(text):
     text = unicodedata.normalize("NFKC", text).casefold()
     return re.sub(r"[\W_]+", " ", text).strip()
+
+
+def synthetic_texts():
+    yield from (r.text for r in generate_dataset())
+    for path in (
+        "data/challenge/shift.jsonl",
+        "data/routing/field.jsonl",
+        "data/routing/paraphrases.jsonl",
+    ):
+        yield from (json.loads(line)["text"] for line in Path(path).read_text().splitlines())
 
 
 def combine(reviews, blocked):
@@ -56,9 +66,8 @@ def combine(reviews, blocked):
         for r in pair:
             label = r.labels
             if not any(
-                (label.intent, label.category, label.issue_type)
-                == (s.intent, s.category, s.issue_type)
-                for s in SCENARIOS
+                (label.intent, label.category, label.issue_type) == route
+                for route in DESK_ROUTES.values()
             ):
                 raise ValueError(f"{uid} unknown route")
             if any(v and v not in text for v in (label.order_id, label.product_name)):
@@ -101,11 +110,7 @@ if __name__ == "__main__":
     folder = args.directory.resolve()
     if folder.is_relative_to(Path("demo").resolve()):
         parser.error("Keep contributions outside the public site")
-    blocked = [r.text for r in generate_dataset()]
-    blocked.extend(
-        json.loads(line)["text"]
-        for line in Path("data/challenge/shift.jsonl").read_text().splitlines()
-    )
+    blocked = synthetic_texts()
     original = [
         Review.model_validate_json(p.read_text()) for p in sorted(folder.glob("labels-*.json"))
     ]

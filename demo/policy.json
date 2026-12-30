@@ -1,0 +1,15 @@
+{
+  "threshold": 0.21,
+  "validation": [
+    {
+      "total": 102,
+      "accepted": 76,
+      "correct": 61
+    },
+    {
+      "total": 600,
+      "accepted": 588,
+      "correct": 588
+    }
+  ]
+}

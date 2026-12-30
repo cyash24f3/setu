@@ -1,0 +1,510 @@
+{"topic": "partial_refund", "text": "Maine full payment kiya tha par refund sirf aadha mila hai, baki ka amount kab aayega?", "style": 0}
+{"topic": "partial_refund", "text": "refund partial aya full ni. check kro", "style": 1}
+{"topic": "partial_refund", "text": "I received the item but the refund amount is partial, please fix this balance.", "style": 2}
+{"topic": "partial_refund", "text": "Baki ka payment refund kahan hai? half hi mila.", "style": 3}
+{"topic": "partial_refund", "text": "Package ka weight kam tha isliye shayad adjustment hua hoga par mujhe poora amount chahiye.", "style": 4}
+{"topic": "partial_refund", "text": "Ye refund cancel nahi hua hai, par mujhe total amount chahiye na ki ye partial.", "style": 5}
+{"topic": "partial_refund", "text": "bhai refund pura chahiye, ye aadha kyu bheja", "style": 6}
+{"topic": "partial_refund", "text": "Return pick up ho gaya, refund mil gaya par sirf aadha, please remaining process karo.", "style": 7}
+{"topic": "partial_refund", "text": "Order ka refund partial kyu settle kiya hai, humko full settlement chahiye.", "style": 8}
+{"topic": "partial_refund", "text": "mera baki refund kidhar hai bhai", "style": 9}
+{"topic": "login_issue", "text": "Mera account login nahi ho raha hai, OTP bhi nahi aa raha hai.", "style": 0}
+{"topic": "login_issue", "text": "login ni hora password wrong arha", "style": 1}
+{"topic": "login_issue", "text": "I am trying to access my profile but the login button is unresponsive.", "style": 2}
+{"topic": "login_issue", "text": "Login issue ho raha hai, password galat dikha raha hai.", "style": 3}
+{"topic": "login_issue", "text": "Main button press kar raha hoon par page load hokar wapas login screen pe aa raha hai.", "style": 4}
+{"topic": "login_issue", "text": "Ye account hack nahi hua hai, bas credentials invalid bata raha hai.", "style": 5}
+{"topic": "login_issue", "text": "login ni horaha jaldi check karo", "style": 6}
+{"topic": "login_issue", "text": "App update kar liya, ab login screen pe stuck ho gaya hoon.", "style": 7}
+{"topic": "login_issue", "text": "Site pe login kar rahe hai toh error code flash ho raha hai.", "style": 8}
+{"topic": "login_issue", "text": "login button click kyu nahi ho raha", "style": 9}
+{"topic": "translate_request", "text": "Ye product description mujhe Hindi mein samajha dijiye, English samajh nahi aa raha.", "style": 0}
+{"topic": "translate_request", "text": "desc hindi me likho smjh ni ara", "style": 1}
+{"topic": "translate_request", "text": "Can you please explain these specifications in Hindi for me?", "style": 2}
+{"topic": "translate_request", "text": "Item features ka description hindi translate karke do.", "style": 3}
+{"topic": "translate_request", "text": "Product ke user manual mein jo likha hai uska matlab kya hai?", "style": 4}
+{"topic": "translate_request", "text": "Ye Korean nahi hai, iska Hindi version chahiye.", "style": 5}
+{"topic": "translate_request", "text": "bhai hindi me btao kya likha hai", "style": 6}
+{"topic": "translate_request", "text": "English text padh liya, ab iska hindi translation bhej do.", "style": 7}
+{"topic": "translate_request", "text": "Product details zara Hindi mein translate kar dijiye na.", "style": 8}
+{"topic": "translate_request", "text": "iska hindi translation kahan hai", "style": 9}
+{"topic": "missing_accessories", "text": "Box khola toh usmein charger missing tha, sirf phone mila.", "style": 0}
+{"topic": "missing_accessories", "text": "box me charger ni hai missing item", "style": 1}
+{"topic": "missing_accessories", "text": "The package arrived, but the charging cable is missing from the box.", "style": 2}
+{"topic": "missing_accessories", "text": "Box mein cable nahi hai, accessory missing hai.", "style": 3}
+{"topic": "missing_accessories", "text": "Phone mil gaya par box ke andar woh chhota wala connector nahi dikh raha.", "style": 4}
+{"topic": "missing_accessories", "text": "Ye box phata hua nahi hai, par ismein se adapter gayab hai.", "style": 5}
+{"topic": "missing_accessories", "text": "charger ni mila box khali hai", "style": 6}
+{"topic": "missing_accessories", "text": "Parcel mil gaya, lekin box ke andar headphone missing hai.", "style": 7}
+{"topic": "missing_accessories", "text": "Order box mein accessory ka box empty nikla hai.", "style": 8}
+{"topic": "missing_accessories", "text": "box me charger kyu nahi hai", "style": 9}
+{"topic": "expected_delivery", "text": "Mera order kab tak deliver hoga, expected date nikal gayi hai.", "style": 0}
+{"topic": "expected_delivery", "text": "delivery late h kab aayega", "style": 1}
+{"topic": "expected_delivery", "text": "My order status says shipped, when can I expect the delivery?", "style": 2}
+{"topic": "expected_delivery", "text": "Delivery date nikal gayi, order kahan hai?", "style": 3}
+{"topic": "expected_delivery", "text": "Tracker mein location update nahi ho rahi hai aur bahar barish bhi ho rahi hai.", "style": 4}
+{"topic": "expected_delivery", "text": "Ye order returned nahi hua hai, bas deliver hone mein der ho rahi hai.", "style": 5}
+{"topic": "expected_delivery", "text": "delivery late ho gaya kab tak ayega", "style": 6}
+{"topic": "expected_delivery", "text": "Tracking update ho gayi, par order abhi tak nahi mila.", "style": 7}
+{"topic": "expected_delivery", "text": "Order ka delivery timeline kya hai, bahut late ho raha hai.", "style": 8}
+{"topic": "expected_delivery", "text": "order kab tak pahunchega bhai", "style": 9}
+{"topic": "wrong_size", "text": "Maine M size mangwaya tha par inhone XL bhej diya hai.", "style": 0}
+{"topic": "wrong_size", "text": "wrong size bhej diya M ki jagah L", "style": 1}
+{"topic": "wrong_size", "text": "I ordered a medium size, but the delivered item is extra large.", "style": 2}
+{"topic": "wrong_size", "text": "Size galat hai, maine small manga tha.", "style": 3}
+{"topic": "wrong_size", "text": "T-shirt body pe fitting nahi baith rahi, measurement check kijiye.", "style": 4}
+{"topic": "wrong_size", "text": "Ye colour sahi hai, par size galat bhej diya hai.", "style": 5}
+{"topic": "wrong_size", "text": "size galat hai bhai change karo", "style": 6}
+{"topic": "wrong_size", "text": "Order mil gaya, lekin size wahi galat hai jo pehle aaya tha.", "style": 7}
+{"topic": "wrong_size", "text": "Mujhe size wrong deliver hua hai, exchange process bataiye.", "style": 8}
+{"topic": "wrong_size", "text": "M ki jagah XL kyu bheja hai", "style": 9}
+{"topic": "order_status", "text": "Mera order abhi tak deliver kyun nahi hua, please check karo", "style": 0}
+{"topic": "order_status", "text": "ordr kaha hai bht dery ho gye abhi tak aya ni", "style": 1}
+{"topic": "order_status", "text": "I have been waiting for a week, mera order status update kardo please", "style": 2}
+{"topic": "order_status", "text": "Mera order status kya hai, update chahiye", "style": 3}
+{"topic": "order_status", "text": "Woh packet jo maine मंगवाया था, abhi tak door pe dikha nahi", "style": 4}
+{"topic": "order_status", "text": "Not a return issue, mera order abhi tak shipping mein hi kyun atka hai", "style": 5}
+{"topic": "order_status", "text": "Bhai, packet kahan hai, kab aayega", "style": 6}
+{"topic": "order_status", "text": "Delivery mil gayi par ek item missing hai, mera order kab tak complete hoga", "style": 7}
+{"topic": "order_status", "text": "Booking check karo ji, kya status hai parcel ka", "style": 8}
+{"topic": "order_status", "text": "Order kidhar hai update dena", "style": 9}
+{"topic": "payment_timeout", "text": "Payment karte waqt timeout ho gaya, paisa kat gaya par order nahi bana", "style": 0}
+{"topic": "payment_timeout", "text": "paymnt time out errr ho gya paise cut gye order ni hua", "style": 1}
+{"topic": "payment_timeout", "text": "I tried to checkout but payment timeout error aaya, please help", "style": 2}
+{"topic": "payment_timeout", "text": "Payment timeout error aa raha hai, transaction fail ho gayi", "style": 3}
+{"topic": "payment_timeout", "text": "Transaction window band ho gayi lekin bank se msg aa gaya", "style": 4}
+{"topic": "payment_timeout", "text": "Not a card issue, mera wallet se paisa kat gaya lekin payment timeout ho gaya", "style": 5}
+{"topic": "payment_timeout", "text": "Time out ho gaya, paisa gaya par order nahi", "style": 6}
+{"topic": "payment_timeout", "text": "Previous payment failed but this time timeout error, please fix", "style": 7}
+{"topic": "payment_timeout", "text": "Payment loop mein phans gaya hai, timeout de raha hai", "style": 8}
+{"topic": "payment_timeout", "text": "Payment timeout kyun ho raha hai paisa kat gaya mera", "style": 9}
+{"topic": "warranty_issue", "text": "Mera product kharab ho gaya hai, warranty claim kaise karun", "style": 0}
+{"topic": "warranty_issue", "text": "wrnty claim krna hai item kharab ho gya jaldi btao", "style": 1}
+{"topic": "warranty_issue", "text": "The device stopped working, does it come under warranty?", "style": 2}
+{"topic": "warranty_issue", "text": "Product kharab ho gaya, warranty status kya hai", "style": 3}
+{"topic": "warranty_issue", "text": "Woh machine jo aapse li thi, ab chalni band ho gayi hai", "style": 4}
+{"topic": "warranty_issue", "text": "Not a refund request, bas mera product warranty mein fix kar do", "style": 5}
+{"topic": "warranty_issue", "text": "Warranty claim karna hai, jaldi reply karo", "style": 6}
+{"topic": "warranty_issue", "text": "Delivery mil gayi par ab product dead hai, warranty mein kaise dalun", "style": 7}
+{"topic": "warranty_issue", "text": "Item defect nikal gaya, warranty card ka kya seen hai", "style": 8}
+{"topic": "warranty_issue", "text": "Warranty claim kaise karun product kharab hai", "style": 9}
+{"topic": "emi_issue", "text": "Mera EMI option show nahi ho raha hai, please check", "style": 0}
+{"topic": "emi_issue", "text": "emi optin ni aa rha card pe check kro", "style": 1}
+{"topic": "emi_issue", "text": "I am unable to select EMI, is there an issue with my account?", "style": 2}
+{"topic": "emi_issue", "text": "EMI option select nahi ho raha, help kardo", "style": 3}
+{"topic": "emi_issue", "text": "Woh jo monthly installments wala feature tha, woh dikh nahi raha", "style": 4}
+{"topic": "emi_issue", "text": "Not a cancellation issue, mera EMI approval pending kyun hai", "style": 5}
+{"topic": "emi_issue", "text": "EMI nahi aa raha, jaldi dekho", "style": 6}
+{"topic": "emi_issue", "text": "Transaction done par EMI convert nahi hui, ab ye issue solve karo", "style": 7}
+{"topic": "emi_issue", "text": "EMI plan show nahi ho raha payment ke time", "style": 8}
+{"topic": "emi_issue", "text": "EMI option kyun nahi aa raha hai", "style": 9}
+{"topic": "discount_request", "text": "Kya mujhe is order pe koi discount mil sakta hai", "style": 0}
+{"topic": "discount_request", "text": "koi coupon code hai kya price bht jyada hai", "style": 1}
+{"topic": "discount_request", "text": "Can you provide a discount on this product?", "style": 2}
+{"topic": "discount_request", "text": "Discount code apply nahi ho raha, please help", "style": 3}
+{"topic": "discount_request", "text": "Price kaafi high hai, kya thoda kam ho sakta hai", "style": 4}
+{"topic": "discount_request", "text": "Not a complaint, bas discount coupon apply kar do", "style": 5}
+{"topic": "discount_request", "text": "Discount do yaar, rate bahut hai", "style": 6}
+{"topic": "discount_request", "text": "Order placed but discount applied nahi hua, ab refund karo ya adjustment", "style": 7}
+{"topic": "discount_request", "text": "Bhai thoda discount mil jata toh best tha", "style": 8}
+{"topic": "discount_request", "text": "Coupon code kahan hai discount do", "style": 9}
+{"topic": "installation_issue", "text": "Technician abhi tak nahi aaya, installation pending hai", "style": 0}
+{"topic": "installation_issue", "text": "tech ni aya abhi tk installation pending hai", "style": 1}
+{"topic": "installation_issue", "text": "Technician arrived late and installation is still pending", "style": 2}
+{"topic": "installation_issue", "text": "Installation ke liye technician nahi aaya", "style": 3}
+{"topic": "installation_issue", "text": "Woh banda jo set karne aane wala tha, abhi tak nahi dikha", "style": 4}
+{"topic": "installation_issue", "text": "Not a broken item, bas installation technician nahi bhej rahe ho", "style": 5}
+{"topic": "installation_issue", "text": "Install karne wala banda kahan hai", "style": 6}
+{"topic": "installation_issue", "text": "Product mil gaya par ab installation pending hai, kab bhejoge banda", "style": 7}
+{"topic": "installation_issue", "text": "Installation service ke liye call kiya tha, koi nahi aaya", "style": 8}
+{"topic": "installation_issue", "text": "Installation ke liye banda kab aayega", "style": 9}
+{"topic": "price_match", "text": "Bhai, Flipkart pe sasta hai, match kar do price.", "style": 0}
+{"topic": "price_match", "text": "flipkart pe price km h, idhr b match kro pls", "style": 1}
+{"topic": "price_match", "text": "The price on your site is higher, kya aap price match kar sakte hain?", "style": 2}
+{"topic": "price_match", "text": "Amazon par rate kam hai, match kara dijiye please.", "style": 3}
+{"topic": "price_match", "text": "Others are selling it for less, check my cart items again.", "style": 4}
+{"topic": "price_match", "text": "Not asking for a refund, but please match the lower market price.", "style": 5}
+{"topic": "price_match", "text": "Arre rate check karo, dusri jagah sasta mil raha hai.", "style": 6}
+{"topic": "price_match", "text": "The payment is done, now please price match the item.", "style": 7}
+{"topic": "price_match", "text": "Your selling price is too much high, give me best price deal.", "style": 8}
+{"topic": "price_match", "text": "dusri site pe price kam hai kya karu", "style": 9}
+{"topic": "call_now", "text": "Hello, aapka support number kyun nahi lag raha?", "style": 0}
+{"topic": "call_now", "text": "numbr btao abhi call krna h urgent", "style": 1}
+{"topic": "call_now", "text": "I am trying to reach you, please share the call now number.", "style": 2}
+{"topic": "call_now", "text": "Customer care ka number do, call now option nahi dikh raha.", "style": 3}
+{"topic": "call_now", "text": "I need someone to speak with regarding my order details.", "style": 4}
+{"topic": "call_now", "text": "Not a mail query, please provide a call now link.", "style": 5}
+{"topic": "call_now", "text": "Bhau jaldi number bhej, baat karni hai abhi.", "style": 6}
+{"topic": "call_now", "text": "Order delivered, but I need to call now for a return.", "style": 7}
+{"topic": "call_now", "text": "Show me the call now button, I am tired of waiting.", "style": 8}
+{"topic": "call_now", "text": "call now ka option kahan hai", "style": 9}
+{"topic": "upi_failed", "text": "Bhai, mera UPI payment fail ho gaya, paise kat gaye.", "style": 0}
+{"topic": "upi_failed", "text": "upi fail ho gya aur paisa cut gya account se", "style": 1}
+{"topic": "upi_failed", "text": "My money was deducted but the UPI payment shows failed.", "style": 2}
+{"topic": "upi_failed", "text": "UPI payment fail ho gaya hai, refund kab aayega?", "style": 3}
+{"topic": "upi_failed", "text": "My balance is low but the transaction screen is stuck.", "style": 4}
+{"topic": "upi_failed", "text": "Not a net banking issue, but my UPI payment failed.", "style": 5}
+{"topic": "upi_failed", "text": "Aye, UPI se paise kat gaye par order confirm nahi hua.", "style": 6}
+{"topic": "upi_failed", "text": "Delivery was okay, but my UPI payment failed again.", "style": 7}
+{"topic": "upi_failed", "text": "Money gone from bank but order status is pending, check UPI.", "style": 8}
+{"topic": "upi_failed", "text": "upi payment fail ho gaya ab kya karu", "style": 9}
+{"topic": "wrong_address", "text": "Address galat ho gaya, update kar do.", "style": 0}
+{"topic": "wrong_address", "text": "addrss change krna h glt daal diya", "style": 1}
+{"topic": "wrong_address", "text": "I entered the wrong address, can you change it please?", "style": 2}
+{"topic": "wrong_address", "text": "Address galat daal diya, please fix kar do.", "style": 3}
+{"topic": "wrong_address", "text": "The package is going to my old home instead of here.", "style": 4}
+{"topic": "wrong_address", "text": "Not the pin code, but the house number is wrong.", "style": 5}
+{"topic": "wrong_address", "text": "Address galat hai bhai, parcel wahi mat bhej dena.", "style": 6}
+{"topic": "wrong_address", "text": "Payment successful, now please update my wrong address.", "style": 7}
+{"topic": "wrong_address", "text": "Update my wrong address, delivery guy will get lost.", "style": 8}
+{"topic": "wrong_address", "text": "address badalna hai kaise badlu", "style": 9}
+{"topic": "wallet_issue", "text": "Wallet mein balance add nahi ho raha.", "style": 0}
+{"topic": "wallet_issue", "text": "wallet m balance ni add ho rha h", "style": 1}
+{"topic": "wallet_issue", "text": "My wallet balance is not updating, please check.", "style": 2}
+{"topic": "wallet_issue", "text": "Wallet add money fail ho gaya, paise phas gaye.", "style": 3}
+{"topic": "wallet_issue", "text": "I have the receipt but the balance shows zero.", "style": 4}
+{"topic": "wallet_issue", "text": "Not a bank failure, but my wallet balance is missing.", "style": 5}
+{"topic": "wallet_issue", "text": "Bhai wallet mein paisa show nahi kar raha.", "style": 6}
+{"topic": "wallet_issue", "text": "Coupon applied, but my wallet issue is still there.", "style": 7}
+{"topic": "wallet_issue", "text": "Wallet money is stuck, please release the funds.", "style": 8}
+{"topic": "wallet_issue", "text": "wallet mein paise kyu nahi aaye", "style": 9}
+{"topic": "click_link", "text": "Aapne koi link bheja hai, kya main isse click karun?", "style": 0}
+{"topic": "click_link", "text": "ye link click krne se offer milega kya", "style": 1}
+{"topic": "click_link", "text": "Is it safe to click the link provided in the message?", "style": 2}
+{"topic": "click_link", "text": "Link pe click kar diya, ab kya karna hai?", "style": 3}
+{"topic": "click_link", "text": "I received a message with a suspicious URL to verify.", "style": 4}
+{"topic": "click_link", "text": "Not a phishing scam, but should I click the link?", "style": 5}
+{"topic": "click_link", "text": "Ye link ka kya scene hai, click karu kya?", "style": 6}
+{"topic": "click_link", "text": "I opened the app, now please check this click link error.", "style": 7}
+{"topic": "click_link", "text": "Click the link to get reward, is it genuine?", "style": 8}
+{"topic": "click_link", "text": "link pe click nahi ho raha hai", "style": 9}
+{"topic": "money_not_credited", "text": "Mere paise account mein nahi aaye abhi tak", "style": 0}
+{"topic": "money_not_credited", "text": "pyse nhi aye bhai bnk account check kro", "style": 1}
+{"topic": "money_not_credited", "text": "The transaction is complete but paise abhi tak credit nahi hue", "style": 2}
+{"topic": "money_not_credited", "text": "Abhi tak account update nahi hua, check kijiye", "style": 3}
+{"topic": "money_not_credited", "text": "I am looking at my passbook but the balance figure looks wrong since morning", "style": 4}
+{"topic": "money_not_credited", "text": "It is not a card issue but mere paise bank mein nahi dikh rahe", "style": 5}
+{"topic": "money_not_credited", "text": "bhai jaldi kar mere paise abhi tak kyun nahi aaye", "style": 6}
+{"topic": "money_not_credited", "text": "First payment ho gaya par paise abhi tak account mein nahi aaye", "style": 7}
+{"topic": "money_not_credited", "text": "Order successful but mera paisa kidhar atka hai", "style": 8}
+{"topic": "money_not_credited", "text": "paise kyu nahi mile abhi tak", "style": 9}
+{"topic": "duplicate_charge", "text": "Mere account se do baar paise kat gaye", "style": 0}
+{"topic": "duplicate_charge", "text": "doubule payment deduct ho gya bnk se check kro", "style": 1}
+{"topic": "duplicate_charge", "text": "The amount was debited twice via UPI, please check transaction", "style": 2}
+{"topic": "duplicate_charge", "text": "Do baar paise deduct ho gaye hain, refund chahiye", "style": 3}
+{"topic": "duplicate_charge", "text": "My bank statement shows two entries for a single order which is strange", "style": 4}
+{"topic": "duplicate_charge", "text": "I did not pay with card but do baar account se paise cut gaye", "style": 5}
+{"topic": "duplicate_charge", "text": "bhai do baar paise kat gaye jaldi refund kar", "style": 6}
+{"topic": "duplicate_charge", "text": "Last order success ho gaya tha but do baar paise kat gaye", "style": 7}
+{"topic": "duplicate_charge", "text": "Double cutting ho gaya hai account balance check karo", "style": 8}
+{"topic": "duplicate_charge", "text": "do baar paise kyu kate", "style": 9}
+{"topic": "fake_product", "text": "Ye product nakli bheja hai aapne", "style": 0}
+{"topic": "fake_product", "text": "bekar quality ka item mila h fake lagg rha", "style": 1}
+{"topic": "fake_product", "text": "This product seems fake and not original brand", "style": 2}
+{"topic": "fake_product", "text": "Product original nahi lag raha, quality bekar hai", "style": 3}
+{"topic": "fake_product", "text": "The material feels like plastic instead of pure leather as described", "style": 4}
+{"topic": "fake_product", "text": "It is not a return case but product hi duplicate bheja hai", "style": 5}
+{"topic": "fake_product", "text": "ye kya cheap maal bheja hai fake hai sab", "style": 6}
+{"topic": "fake_product", "text": "Size perfect hai par product fake material ka hai", "style": 7}
+{"topic": "fake_product", "text": "Material is totally local, not as shown in picture", "style": 8}
+{"topic": "fake_product", "text": "ye fake item kyu bheja", "style": 9}
+{"topic": "praise_support", "text": "Aapki service bahut achi hai", "style": 0}
+{"topic": "praise_support", "text": "best support team maza aa gya", "style": 1}
+{"topic": "praise_support", "text": "The team was very helpful and resolve kar diya issue", "style": 2}
+{"topic": "praise_support", "text": "Support team ka response bahut fast hai, badhiya", "style": 3}
+{"topic": "praise_support", "text": "I am impressed by how smoothly the situation was handled earlier", "style": 4}
+{"topic": "praise_support", "text": "It was not a bad experience and support team ne bahut madad ki", "style": 5}
+{"topic": "praise_support", "text": "sahi service di hai bhai maza aa gaya", "style": 6}
+{"topic": "praise_support", "text": "Problem toh thi par support ne turant solve kar di", "style": 7}
+{"topic": "praise_support", "text": "Support kaafi mast hai, full marks", "style": 8}
+{"topic": "praise_support", "text": "kya mast service di hai", "style": 9}
+{"topic": "exchange_request", "text": "Mujhe ye product exchange karna hai", "style": 0}
+{"topic": "exchange_request", "text": "size fit nhi h exchange krna h", "style": 1}
+{"topic": "exchange_request", "text": "The size is not fitting, please exchange kar dijiye", "style": 2}
+{"topic": "exchange_request", "text": "Size issue hai, product exchange chahiye", "style": 3}
+{"topic": "exchange_request", "text": "The garment is too loose and I need something smaller for the function", "style": 4}
+{"topic": "exchange_request", "text": "It is not damaged but mujhe size exchange karna hai", "style": 5}
+{"topic": "exchange_request", "text": "size bada hai bhai jaldi exchange kar", "style": 6}
+{"topic": "exchange_request", "text": "Order deliver ho gaya, ab size exchange kar do", "style": 7}
+{"topic": "exchange_request", "text": "Bada size chahiye, exchange process batao", "style": 8}
+{"topic": "exchange_request", "text": "size chota hai exchange hoga kya", "style": 9}
+{"topic": "refund_pending", "text": "Mera refund abhi tak nahi aaya", "style": 0}
+{"topic": "refund_pending", "text": "refund kab aayega bhut din ho gye", "style": 1}
+{"topic": "refund_pending", "text": "The refund status is pending for long, please process kijiye", "style": 2}
+{"topic": "refund_pending", "text": "Refund abhi tak process nahi hua, check kijiye", "style": 3}
+{"topic": "refund_pending", "text": "I am waiting for the transaction reversal since last week but nothing yet", "style": 4}
+{"topic": "refund_pending", "text": "It is not a cancellation but refund abhi tak pending hai", "style": 5}
+{"topic": "refund_pending", "text": "bhai refund kab aayega bahut time ho gaya", "style": 6}
+{"topic": "refund_pending", "text": "Return complete ho gaya par refund pending hai", "style": 7}
+{"topic": "refund_pending", "text": "Refund kyun nahi mila abhi tak", "style": 8}
+{"topic": "refund_pending", "text": "refund kab milega", "style": 9}
+{"topic": "praise_delivery", "text": "Delivery guy ekdum fast tha, time par mil gaya.", "style": 0}
+{"topic": "praise_delivery", "text": "delvry bht fast thi mza agya", "style": 1}
+{"topic": "praise_delivery", "text": "The courier reached before schedule, really fast delivery bhai.", "style": 2}
+{"topic": "praise_delivery", "text": "Bhaiya delivery toh ekdum jhakaas thi, thank you!", "style": 3}
+{"topic": "praise_delivery", "text": "The package arrived, now my house looks much better.", "style": 4}
+{"topic": "praise_delivery", "text": "It wasn't raining, but the delivery partner arrived very quickly.", "style": 5}
+{"topic": "praise_delivery", "text": "Delivery bhaut late nahi hui, mast kaam kiya.", "style": 6}
+{"topic": "praise_delivery", "text": "Order received, but delivery was super smooth.", "style": 7}
+{"topic": "praise_delivery", "text": "Bhai delivery super express thi, thank you for quick service.", "style": 8}
+{"topic": "praise_delivery", "text": "itni jaldi kaise deliver kar diya bhai", "style": 9}
+{"topic": "praise_product", "text": "Product quality ekdum first class hai, maza aa gaya.", "style": 0}
+{"topic": "praise_product", "text": "prod qlty bht solid h mza agya", "style": 1}
+{"topic": "praise_product", "text": "The fabric is amazing, I really like the colour choice.", "style": 2}
+{"topic": "praise_product", "text": "Product ka material ekdum premium hai, best purchase!", "style": 3}
+{"topic": "praise_product", "text": "The shoes fit perfectly, now I can finally go for my run.", "style": 4}
+{"topic": "praise_product", "text": "It is not a fake product, the quality is actually great.", "style": 5}
+{"topic": "praise_product", "text": "Quality ekdum kadak hai bhai, dil khush ho gaya.", "style": 6}
+{"topic": "praise_product", "text": "Price is paid, but the product is definitely worth it.", "style": 7}
+{"topic": "praise_product", "text": "Ye product toh ekdum value for money hai bhai.", "style": 8}
+{"topic": "praise_product", "text": "kya quality hai yaar best purchase", "style": 9}
+{"topic": "delivery_delayed", "text": "Delivery abhi tak nahi mili, bahut late ho gaya hai.", "style": 0}
+{"topic": "delivery_delayed", "text": "delvry abhi tk nhi aayi kb tk ayegi", "style": 1}
+{"topic": "delivery_delayed", "text": "The status says out for delivery, but kahan hai mera parcel?", "style": 2}
+{"topic": "delivery_delayed", "text": "Tracking mein update nahi hai, delivery kab tak aayegi?", "style": 3}
+{"topic": "delivery_delayed", "text": "I have been waiting at home all day staring at the gate.", "style": 4}
+{"topic": "delivery_delayed", "text": "It is not coming tomorrow, my package is missing since yesterday.", "style": 5}
+{"topic": "delivery_delayed", "text": "Bhai kitna late karoge, subah se wait kar raha hoon.", "style": 6}
+{"topic": "delivery_delayed", "text": "Order placed last week, but delivery is stuck somewhere.", "style": 7}
+{"topic": "delivery_delayed", "text": "Delivery ka kya scene hai, kab tak ghar pe aayega?", "style": 8}
+{"topic": "delivery_delayed", "text": "mera parcel kab tak milega bhai", "style": 9}
+{"topic": "otp_issue", "text": "OTP nahi aa raha hai, login nahi ho pa raha.", "style": 0}
+{"topic": "otp_issue", "text": "otp nhi aa rha bhaiya kya kru", "style": 1}
+{"topic": "otp_issue", "text": "I have been waiting for ten minutes, koi OTP nahi aaya.", "style": 2}
+{"topic": "otp_issue", "text": "OTP ka problem hai, code receive nahi ho raha.", "style": 3}
+{"topic": "otp_issue", "text": "My screen is just blank after clicking the login button.", "style": 4}
+{"topic": "otp_issue", "text": "I am not asking for a password, I need the OTP code.", "style": 5}
+{"topic": "otp_issue", "text": "OTP bejo jaldi, login atka hua hai.", "style": 6}
+{"topic": "otp_issue", "text": "Login ho gaya, but OTP verification failed again.", "style": 7}
+{"topic": "otp_issue", "text": "OTP ka button daba kar thak gaya, kuch nahi ho raha.", "style": 8}
+{"topic": "otp_issue", "text": "otp kyu nhi aa rha bhai", "style": 9}
+{"topic": "phone_number_update", "text": "Mujhe mera phone number change karwana hai, kaise karun?", "style": 0}
+{"topic": "phone_number_update", "text": "num update krna h kse hoga", "style": 1}
+{"topic": "phone_number_update", "text": "I lost my old SIM, please update my registered number.", "style": 2}
+{"topic": "phone_number_update", "text": "Number change karna hai, settings mein option nahi mil raha.", "style": 3}
+{"topic": "phone_number_update", "text": "The courier keeps calling the number that I don't own anymore.", "style": 4}
+{"topic": "phone_number_update", "text": "It is not a new account, I just need to change the contact details.", "style": 5}
+{"topic": "phone_number_update", "text": "Number badalna hai jaldi, call kahan aayega phir.", "style": 6}
+{"topic": "phone_number_update", "text": "Account active hai, but phone number update karna hai.", "style": 7}
+{"topic": "phone_number_update", "text": "Mera purana number band ho gaya, naya update kar do.", "style": 8}
+{"topic": "phone_number_update", "text": "number update kaise karun bhai", "style": 9}
+{"topic": "praise_refund", "text": "Refund jaldi mil gaya, thank you so much.", "style": 0}
+{"topic": "praise_refund", "text": "rfnd mil gya thnx bhai", "style": 1}
+{"topic": "praise_refund", "text": "The money was credited back quickly, great service.", "style": 2}
+{"topic": "praise_refund", "text": "Refund process ekdum fast tha, paise mil gaye.", "style": 3}
+{"topic": "praise_refund", "text": "My bank balance shows the extra amount has returned.", "style": 4}
+{"topic": "praise_refund", "text": "It is not a partial refund, I got the full amount back.", "style": 5}
+{"topic": "praise_refund", "text": "Refund time pe mila, maza aa gaya.", "style": 6}
+{"topic": "praise_refund", "text": "Return pick up ho gaya, aur refund bhi aa gaya.", "style": 7}
+{"topic": "praise_refund", "text": "Paise bank mein wapas aa gaye, thanks for quick help.", "style": 8}
+{"topic": "praise_refund", "text": "refund mil gaya bhai thank you", "style": 9}
+{"topic": "card_charged_twice", "text": "Mere card se do baar payment deduct ho gaya hai, please check karo.", "style": 0}
+{"topic": "card_charged_twice", "text": "Bhai card 2 time charge hua, paise wapis kab aayenge?", "style": 1}
+{"topic": "card_charged_twice", "text": "I used my credit card for the purchase but it was charged twice, please help.", "style": 2}
+{"topic": "card_charged_twice", "text": "मेरा bank card do baar debit ho gaya hai, money refund karo.", "style": 3}
+{"topic": "card_charged_twice", "text": "Balance check kiya toh extra amount dikh raha hai, woh galat deduction hua hai.", "style": 4}
+{"topic": "card_charged_twice", "text": "Yeh transaction pending nahi hai par card se paise do baar gaye hain.", "style": 5}
+{"topic": "card_charged_twice", "text": "Oye sun, card se double paisa kaat liya, jldi thik kr.", "style": 6}
+{"topic": "card_charged_twice", "text": "First order toh deliver ho gaya, lekin card se double charge hua hai uska kya?", "style": 7}
+{"topic": "card_charged_twice", "text": "Arrey bhaiya, card swipe karte hi do baar paise kat gaye, check your system.", "style": 8}
+{"topic": "card_charged_twice", "text": "Card se double paise kat gaye kya karun", "style": 9}
+{"topic": "cod_issue", "text": "Delivery boy ne bola COD option available nahi hai, kyun?", "style": 0}
+{"topic": "cod_issue", "text": "COD block h kya? option hi ni aa rha checkout pe", "style": 1}
+{"topic": "cod_issue", "text": "I wanted to pay via COD but the option is disabled on my account.", "style": 2}
+{"topic": "cod_issue", "text": "COD ka option show nahi ho raha hai, application update kar liya hai.", "style": 3}
+{"topic": "cod_issue", "text": "Itni baar order kiya, ab woh payment method list mein nahi dikh raha.", "style": 4}
+{"topic": "cod_issue", "text": "Prepaid order toh ho raha hai par COD nahi ho pa raha hai.", "style": 5}
+{"topic": "cod_issue", "text": "Ae, COD kyun band hai mere area mein? jaldi bata.", "style": 6}
+{"topic": "cod_issue", "text": "Shipping address update ho gaya hai, par COD abhi bhi kaam nahi kar raha.", "style": 7}
+{"topic": "cod_issue", "text": "Bhai COD facility missing hai, screen pe bas online payment dikh raha hai.", "style": 8}
+{"topic": "cod_issue", "text": "COD kyun nahi mil raha mere order pe", "style": 9}
+{"topic": "earn_money", "text": "Ghar baithe paise kamana hai toh is link pe click karo.", "style": 0}
+{"topic": "earn_money", "text": "Wfh job msg, earn 5k daily, click here fast.", "style": 1}
+{"topic": "earn_money", "text": "I have an opportunity for you to earn money from home, check this out.", "style": 2}
+{"topic": "earn_money", "text": "रोज़ 1000 rupaye kamaye, link pe click karein.", "style": 3}
+{"topic": "earn_money", "text": "Screen pe ek notification aaya tha extra income ke liye, kya woh safe hai?", "style": 4}
+{"topic": "earn_money", "text": "Yeh koi fake scheme nahi hai, aap ghar baithe paise kama sakte hain.", "style": 5}
+{"topic": "earn_money", "text": "Bhai, daily income chahiye toh message check kar.", "style": 6}
+{"topic": "earn_money", "text": "Survey task complete ho gaya, ab extra paise kaise earn karun?", "style": 7}
+{"topic": "earn_money", "text": "Earn big sitting at home, join our group link for daily pay.", "style": 8}
+{"topic": "earn_money", "text": "Paise kaise kamaye link share karo", "style": 9}
+{"topic": "refund_failed", "text": "Refund mere account mein credit nahi hua, bank ka kya error hai?", "style": 0}
+{"topic": "refund_failed", "text": "Rfnd fail ho gya, wapis kb aayega mere account mein?", "style": 1}
+{"topic": "refund_failed", "text": "My refund failed during processing, can you please initiate it again?", "style": 2}
+{"topic": "refund_failed", "text": "Refund process fail ho gaya, mere bank account mein paisa nahi aaya.", "style": 3}
+{"topic": "refund_failed", "text": "Transaction reverse nahi hua, notification aaya tha ki failed ho gaya.", "style": 4}
+{"topic": "refund_failed", "text": "Order cancel toh ho gaya par refund failed ho gaya, refund nahi mila.", "style": 5}
+{"topic": "refund_failed", "text": "Refund phas gaya, jaldi wapis kar mere paise.", "style": 6}
+{"topic": "refund_failed", "text": "First item ka refund aa gaya, par second item ka refund failed ho gaya.", "style": 7}
+{"topic": "refund_failed", "text": "Bhai refund stuck ho gaya hai, bank mein paise wapas nahi aaye.", "style": 8}
+{"topic": "refund_failed", "text": "Refund kyu fail hua hai mera paisa wapas lao", "style": 9}
+{"topic": "joke_request", "text": "Aaj bahut boring day hai, koi achha sa joke sunao.", "style": 0}
+{"topic": "joke_request", "text": "Ek mast joke suna na bhai, mood off h.", "style": 1}
+{"topic": "joke_request", "text": "Please tell me a funny joke to lighten my mood.", "style": 2}
+{"topic": "joke_request", "text": "Ek funny joke sunao na, hansi nahi aa rahi.", "style": 3}
+{"topic": "joke_request", "text": "Khana khate hue kuch sunne ka man hai, kuch interesting batao.", "style": 4}
+{"topic": "joke_request", "text": "Gussa toh nahi hoon, bas thoda hassna chahta hoon, joke sunao.", "style": 5}
+{"topic": "joke_request", "text": "Sun, ek badhiya joke suna, bore ho raha hoon.", "style": 6}
+{"topic": "joke_request", "text": "Mera order deliver ho gaya, ab chalo ek joke sunao.", "style": 7}
+{"topic": "joke_request", "text": "Bhai koi funny sa kissa ya joke share karo.", "style": 8}
+{"topic": "joke_request", "text": "Joke suna bhai bore ho raha hu", "style": 9}
+{"topic": "order_cancelled", "text": "Maine cancel nahi kiya phir bhi order cancel ho gaya, kyun?", "style": 0}
+{"topic": "order_cancelled", "text": "Mera order khud se cancel ho gya, ye kya bkwas h?", "style": 1}
+{"topic": "order_cancelled", "text": "I did not request a cancellation but my order was cancelled automatically.", "style": 2}
+{"topic": "order_cancelled", "text": "Order bina bataye cancel ho gaya, mera coupon bhi waste ho gaya.", "style": 3}
+{"topic": "order_cancelled", "text": "Status check kiya toh delivery ki jagah cancellation dikh raha hai.", "style": 4}
+{"topic": "order_cancelled", "text": "Maine change address request nahi dala tha par order cancel ho gaya.", "style": 5}
+{"topic": "order_cancelled", "text": "Oye, bina puche order cancel kyun kiya?", "style": 6}
+{"topic": "order_cancelled", "text": "Payment toh ho gaya tha, par order cancel ho gaya, refund kab aayega?", "style": 7}
+{"topic": "order_cancelled", "text": "Bhai system error ki wajah se mera order cancel ho gaya, ye galat hai.", "style": 8}
+{"topic": "order_cancelled", "text": "Order cancel kyu ho gaya apne aap", "style": 9}
+{"topic": "address_update", "text": "Mera address change karna hai, purana ghar shift ho gaya hu.", "style": 0}
+{"topic": "address_update", "text": "Bhai address update kar de, naya plot no 5 h", "style": 1}
+{"topic": "address_update", "text": "I need to change my delivery address, mera ghar ka pata badal gaya hai.", "style": 2}
+{"topic": "address_update", "text": "पुराना address हटाइए, new delivery location update krdo please.", "style": 3}
+{"topic": "address_update", "text": "I am not at the place I was when I booked the courier yesterday.", "style": 4}
+{"topic": "address_update", "text": "Not a refund request, but please update the delivery address.", "style": 5}
+{"topic": "address_update", "text": "Bhai address badal jaldi, waha koi nahi hai ab", "style": 6}
+{"topic": "address_update", "text": "Payment ho gaya, ab deliver krdo par address update bhi kardo.", "style": 7}
+{"topic": "address_update", "text": "Yeh location pe parcel mat bhejo, route adjust kar lo.", "style": 8}
+{"topic": "address_update", "text": "Address update kab tak hoga bhai jaldi karo na", "style": 9}
+{"topic": "coupon_request", "text": "Koi discount coupon hai kya, order me apply karna hai.", "style": 0}
+{"topic": "coupon_request", "text": "Cpn code do bhai, sale h kya abhi?", "style": 1}
+{"topic": "coupon_request", "text": "Do you have any active promo codes? Discount mil sakta hai kya?", "style": 2}
+{"topic": "coupon_request", "text": "Coupon code apply krna h, koi promo hai kya abhi?", "style": 3}
+{"topic": "coupon_request", "text": "The total amount is a bit high, is there a way to lower it?", "style": 4}
+{"topic": "coupon_request", "text": "Not a cancellation, but do you have a discount coupon for this?", "style": 5}
+{"topic": "coupon_request", "text": "Discount de bhai, me purana customer hu tera", "style": 6}
+{"topic": "coupon_request", "text": "Order place kr diya, ab coupon apply ho sakta hai kya?", "style": 7}
+{"topic": "coupon_request", "text": "Offer code lagao mere cart pe, paisa bachao thoda", "style": 8}
+{"topic": "coupon_request", "text": "Koi coupon bacha hai kya jaldi btao", "style": 9}
+{"topic": "recipe_query", "text": "Chicken curry banane ka tarika batao, easy wala.", "style": 0}
+{"topic": "recipe_query", "text": "Paneer dish recipe btao, jaldi banta h jo", "style": 1}
+{"topic": "recipe_query", "text": "Can you share the recipe for biryani? Step by step batao.", "style": 2}
+{"topic": "recipe_query", "text": "Paneer tikka masala ki recipe share kro, asaan tarika.", "style": 3}
+{"topic": "recipe_query", "text": "I have milk and vinegar, what can I make with this?", "style": 4}
+{"topic": "recipe_query", "text": "Not a complaint, but can you suggest a recipe for dessert?", "style": 5}
+{"topic": "recipe_query", "text": "Bhai wo sabzi kese banate h, recipe bhej jaldi", "style": 6}
+{"topic": "recipe_query", "text": "Dinner ho gaya par dessert ke liye recipe bata do.", "style": 7}
+{"topic": "recipe_query", "text": "Kuch spicy khane ka man h, recipe suggestion do", "style": 8}
+{"topic": "recipe_query", "text": "Masala dosa recipe hindi mein btao jaldi", "style": 9}
+{"topic": "track_package", "text": "Mera parcel kahan hai, status update nahi dikh raha.", "style": 0}
+{"topic": "track_package", "text": "Pkg kahan h? update show ni ho rha", "style": 1}
+{"topic": "track_package", "text": "Where is my order? Parcel tracking update kyu nahi ho raha?", "style": 2}
+{"topic": "track_package", "text": "Track krna h order, status stuck hai shipment ka.", "style": 3}
+{"topic": "track_package", "text": "I am waiting at home, when will the delivery person arrive?", "style": 4}
+{"topic": "track_package", "text": "Not a refund, just checking where the package is currently.", "style": 5}
+{"topic": "track_package", "text": "Bhai kitni der aur, parcel abhi tak nahi aaya", "style": 6}
+{"topic": "track_package", "text": "Payment clear ho gayi, par tracking abhi bhi update karo.", "style": 7}
+{"topic": "track_package", "text": "Courier kidhar hai, update do mere ko abhi", "style": 8}
+{"topic": "track_package", "text": "Mera order kab ayega tracking show karo", "style": 9}
+{"topic": "return_pickup", "text": "Product kharab hai, return pickup request dalni hai.", "style": 0}
+{"topic": "return_pickup", "text": "Return krna h, pickup wale ko bhejo jaldi", "style": 1}
+{"topic": "return_pickup", "text": "The item is damaged, please schedule a return pickup.", "style": 2}
+{"topic": "return_pickup", "text": "Return request dali h, pickup kab hoga?", "style": 3}
+{"topic": "return_pickup", "text": "I received a red shirt instead of the blue one I ordered.", "style": 4}
+{"topic": "return_pickup", "text": "Not a tracking issue, but I need a return pickup today.", "style": 5}
+{"topic": "return_pickup", "text": "Pickup wala kab ayega, dimag kharab ho raha h", "style": 6}
+{"topic": "return_pickup", "text": "Refund mil gaya, par return pickup abhi bhi pending hai.", "style": 7}
+{"topic": "return_pickup", "text": "Samajh nahi aa raha pickup kab hoga, ghar pe hu", "style": 8}
+{"topic": "return_pickup", "text": "Return pick up request check karo jaldi", "style": 9}
+{"topic": "email_update", "text": "Mera email id galat update ho gaya hai, change kar do.", "style": 0}
+{"topic": "email_update", "text": "Email id wrong h, update kar do bhai", "style": 1}
+{"topic": "email_update", "text": "My email account is locked, can you update my registered email?", "style": 2}
+{"topic": "email_update", "text": "Email change krna h, purana wala band ho gaya.", "style": 3}
+{"topic": "email_update", "text": "I am not getting any order notifications on my registered id.", "style": 4}
+{"topic": "email_update", "text": "Not a password issue, but please change my email address.", "style": 5}
+{"topic": "email_update", "text": "Bhai email change kar jaldi, verify nahi ho raha", "style": 6}
+{"topic": "email_update", "text": "Password reset ho gaya, ab email update bhi kar do.", "style": 7}
+{"topic": "email_update", "text": "Old email account access nahi h, naya update karo", "style": 8}
+{"topic": "email_update", "text": "Email id update kab hoga jaldi bolo", "style": 9}
+{"topic": "cashback_issue", "text": "Mera cashback pending hai abhi tak nahi aaya", "style": 0}
+{"topic": "cashback_issue", "text": "cb nhe aaya abhi tk plss check", "style": 1}
+{"topic": "cashback_issue", "text": "I received the package but the cashback credit is pending", "style": 2}
+{"topic": "cashback_issue", "text": "Cashback kab milega account mein check kariye", "style": 3}
+{"topic": "cashback_issue", "text": "Something is missing from the final price calculation after the payment", "style": 4}
+{"topic": "cashback_issue", "text": "It is not a duplicate charge but the cashback offer was not applied", "style": 5}
+{"topic": "cashback_issue", "text": "Bhai cashback ka panga hai jaldi dekho", "style": 6}
+{"topic": "cashback_issue", "text": "Order delivered successfully but my cashback is still missing", "style": 7}
+{"topic": "cashback_issue", "text": "The extra money back promised in the banner is nowhere to be seen", "style": 8}
+{"topic": "cashback_issue", "text": "cb kyu ni mila abhi tk", "style": 9}
+{"topic": "profile_update", "text": "Mujhe apna address change karna hai naye ghar par", "style": 0}
+{"topic": "profile_update", "text": "addr updt kr do jaldi", "style": 1}
+{"topic": "profile_update", "text": "I need to change my profile details because I moved to a new city", "style": 2}
+{"topic": "profile_update", "text": "Mobile number update karna hai record mein", "style": 3}
+{"topic": "profile_update", "text": "My delivery driver went to the old lane instead of the current one", "style": 4}
+{"topic": "profile_update", "text": "I am not asking for a refund but I need to fix my contact info", "style": 5}
+{"topic": "profile_update", "text": "Profile ka data galat hai update karo", "style": 6}
+{"topic": "profile_update", "text": "Old phone number is removed but my current number is not updated", "style": 7}
+{"topic": "profile_update", "text": "My account identity needs a fresh fix for the current location", "style": 8}
+{"topic": "profile_update", "text": "profile mein number kaise change karu", "style": 9}
+{"topic": "sports_score", "text": "Aaj ka match ka score update nahi ho raha", "style": 0}
+{"topic": "sports_score", "text": "score board load nhe ho rha", "style": 1}
+{"topic": "sports_score", "text": "Can you tell me the live score because the app is stuck", "style": 2}
+{"topic": "sports_score", "text": "Match ka current status kya hai screen par", "style": 3}
+{"topic": "sports_score", "text": "The cricket game is live but my dashboard is showing old stats", "style": 4}
+{"topic": "sports_score", "text": "This is not a shopping query but the sports feed is not working", "style": 5}
+{"topic": "sports_score", "text": "Score toh dikhao bhai kitna hua", "style": 6}
+{"topic": "sports_score", "text": "The match finished long ago but the final score is still wrong", "style": 7}
+{"topic": "sports_score", "text": "My sports feed is frozen on the screen during this big game", "style": 8}
+{"topic": "sports_score", "text": "aaj ka score kya hai bhai", "style": 9}
+{"topic": "replacement_request", "text": "Yeh product sahi nahi hai mujhe replacement chahiye", "style": 0}
+{"topic": "replacement_request", "text": "item badal do plss", "style": 1}
+{"topic": "replacement_request", "text": "The item is the wrong size so please initiate a replacement", "style": 2}
+{"topic": "replacement_request", "text": "Mujhe product exchange karna hai size chota hai", "style": 3}
+{"topic": "replacement_request", "text": "The box arrived but it is not what I picked from the catalog", "style": 4}
+{"topic": "replacement_request", "text": "I do not want a refund but I need a different size immediately", "style": 5}
+{"topic": "replacement_request", "text": "Mera order change karo jaldi", "style": 6}
+{"topic": "replacement_request", "text": "Payment is processed correctly but the item sent is totally wrong", "style": 7}
+{"topic": "replacement_request", "text": "The item delivered is not fitting at all please take it back", "style": 8}
+{"topic": "replacement_request", "text": "product exchange kaise hoga", "style": 9}
+{"topic": "damaged_product", "text": "Package khola toh andar se product tuta hua tha", "style": 0}
+{"topic": "damaged_product", "text": "box pht gya product damage h", "style": 1}
+{"topic": "damaged_product", "text": "The screen is cracked on the device I just received", "style": 2}
+{"topic": "damaged_product", "text": "Mera order broken condition mein mila hai", "style": 3}
+{"topic": "damaged_product", "text": "There is a huge hole in the package and the contents are smashed", "style": 4}
+{"topic": "damaged_product", "text": "It is not a missing item issue but the product is completely broken", "style": 5}
+{"topic": "damaged_product", "text": "Behenji item toot gaya hai photo bheju kya", "style": 6}
+{"topic": "damaged_product", "text": "Delivery was on time but the product inside is shattered", "style": 7}
+{"topic": "damaged_product", "text": "My brand new unit is in pieces after unboxing", "style": 8}
+{"topic": "damaged_product", "text": "product tut gya kya karu", "style": 9}
+{"topic": "negotiation", "text": "Kya is product par aur discount mil sakta hai", "style": 0}
+{"topic": "negotiation", "text": "price km kro thoda", "style": 1}
+{"topic": "negotiation", "text": "I really like this item but can we negotiate the final price", "style": 2}
+{"topic": "negotiation", "text": "Price thoda kam kariye tabhi lungi", "style": 3}
+{"topic": "negotiation", "text": "I have seen this item cheaper in another local market shop", "style": 4}
+{"topic": "negotiation", "text": "I am not cancelling the order but I want a better deal", "style": 5}
+{"topic": "negotiation", "text": "Bhai thoda toh rate kam karo", "style": 6}
+{"topic": "negotiation", "text": "Order is placed but I forgot to use the coupon can we adjust", "style": 7}
+{"topic": "negotiation", "text": "Is there any scope for a lower price for bulk order", "style": 8}
+{"topic": "negotiation", "text": "price thoda kam ho skta hai kya", "style": 9}
+{"topic": "product_defective", "text": "Ye product toh tuta hua mila hai, please exchange kardo.", "style": 0}
+{"topic": "product_defective", "text": "prodct broken h bhaiya, vry bad quality plss replace.", "style": 1}
+{"topic": "product_defective", "text": "The screen is flickering constantly, kya main isse wapas bhej sakta hoon?", "style": 2}
+{"topic": "product_defective", "text": "Yeh product defective hai, return button kaam nahi kar raha.", "style": 3}
+{"topic": "product_defective", "text": "Dabba khola toh andar se purana piece nikla hai, can you see the condition?", "style": 4}
+{"topic": "product_defective", "text": "Yeh mera order wrong nahi hai par product bilkul broken condition mein hai.", "style": 5}
+{"topic": "product_defective", "text": "Are bhai kya bheja hai, pura handle hi nikla hua hai.", "style": 6}
+{"topic": "product_defective", "text": "Delivery mil gayi par box fat gaya tha, ab item bhi damaged hai.", "style": 7}
+{"topic": "product_defective", "text": "This item is piece of junk, total damage nikla hai box open karte hi.", "style": 8}
+{"topic": "product_defective", "text": "Ye kya kachra bhej diya bhai chal hi nahi raha", "style": 9}
+{"topic": "refund_status", "text": "Maine return kar diya par refund kab tak aayega?", "style": 0}
+{"topic": "refund_status", "text": "rfd pending h, kb aayga mera paisa bhot wait kr liya.", "style": 1}
+{"topic": "refund_status", "text": "I returned the parcel three days ago, refund ka status check karke bataiye.", "style": 2}
+{"topic": "refund_status", "text": "Refund processing mein hai, aur kitne din lagenge?", "style": 3}
+{"topic": "refund_status", "text": "Bank account mein paise abhi tak credit nahi hue, can you track it?", "style": 4}
+{"topic": "refund_status", "text": "Mera order cancel nahi hua hai par refund amount abhi tak nahi aaya.", "style": 5}
+{"topic": "refund_status", "text": "Ae jaldi bata na refund ka kya scene hai.", "style": 6}
+{"topic": "refund_status", "text": "First wala item exchange ho gaya, par second order ka refund kahan hai?", "style": 7}
+{"topic": "refund_status", "text": "Paise toh kat gaye return ke baad, wallet mein show kyun nahi ho raha?", "style": 8}
+{"topic": "refund_status", "text": "Refund kab aayega update dedo", "style": 9}
+{"topic": "weather_query", "text": "Aaj baarish hogi kya, delivery boy aa payega?", "style": 0}
+{"topic": "weather_query", "text": "weather kaisa h, delivery late toh nhi hogi na?", "style": 1}
+{"topic": "weather_query", "text": "It is raining heavily here, delivery aaj possible hogi ya kal?", "style": 2}
+{"topic": "weather_query", "text": "Bahar bahut tez baarish hai, aaj delivery milegi?", "style": 3}
+{"topic": "weather_query", "text": "Sky is looking very dark and cloudy, will my package reach safely?", "style": 4}
+{"topic": "weather_query", "text": "Mausam kharab nahi hai par aaj delivery mein kyun deri ho rahi hai?", "style": 5}
+{"topic": "weather_query", "text": "Bhai bahar bhot dhup hai, rider aayega ki nahi?", "style": 6}
+{"topic": "weather_query", "text": "Traffic jam clear ho gaya, par weather ki wajah se delivery late hai?", "style": 7}
+{"topic": "weather_query", "text": "Bada ajeeb mausam hai, kya aaj shipping ruk gayi hai?", "style": 8}
+{"topic": "weather_query", "text": "Aaj mausam kaisa hai delivery hogi kya", "style": 9}

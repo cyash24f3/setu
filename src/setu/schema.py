@@ -75,6 +75,7 @@ class IssueType(StrEnum):
     COD_ISSUE = "cod_issue"
     EMI_ISSUE = "emi_issue"
     CARD_CHARGED_TWICE = "card_charged_twice"
+    DUPLICATE_CHARGE = "duplicate_charge"
     UPI_FAILED = "upi_failed"
     WARRANTY_ISSUE = "warranty_issue"
     PRODUCT_DEFECTIVE = "product_defective"

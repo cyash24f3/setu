@@ -116,6 +116,16 @@ have all three entity fields set to null.
 Do not turn the likely operational outcome into a requested resolution. A
 defective item with no stated request can be `none`.
 
+## Routing and negation
+
+A request to keep an order active is evidence against `order_cancelled`. A message that says the shopper did not cancel but the shop already cancelled describes an actual cancellation. Distinguish a disallowed action from a reported event.
+
+Use `complaint / payments / duplicate_charge` when the customer says the same payment was debited twice without an explicit card charge. Copy a stated payment method, including UPI. Use `card_charged_twice` for a card. Two attempts alone do not establish two debits. “Please check” alone does not request a refund. Treat a reported double debit as high urgency for verification.
+
+For multiple issues, separate resolved background from the current request. When the message explicitly rejects a refund or replacement, do not select it as the requested resolution. Review unclear primary issues independently and document disagreements.
+
+The [150-case blind review](routing.md#independent-review) is separate from original message collection.
+
 ## Review queue procedure
 
 Open `data/review/review_queue.csv` in a spreadsheet. For each row, compare the
