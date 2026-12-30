@@ -77,9 +77,16 @@ def score(gold, outputs):
                 if set(missed).intersection(keys):
                     breakdown[name] += 1
     valid = len(gold) - breakdown["rejected"]
+    route_hits = sum(
+        bool(p)
+        and (p["intent"], p["category"], p["issue_type"])
+        == (g["intent"], g["category"], g["issue_type"])
+        for g, p in zip(gold, outputs, strict=True)
+    )
     return dict(
         valid=valid,
         exact=exact,
+        route=route_hits,
         correct={k: valid - errors[k] for k in FIELDS},
         errors=dict(breakdown),
     )
@@ -93,16 +100,23 @@ def compare(rows, systems):
         {**q, **{k: s[k] for k in FIELDS[3:6]}} if q else None
         for q, s in zip(predictions["qwen"], predictions["svm"], strict=True)
     ]
+    if "qwen_constrained" in predictions:
+        predictions["hybrid_constrained"] = [
+            {**q, **{k: s[k] for k in FIELDS[3:6]}} if q else None
+            for q, s in zip(predictions["qwen_constrained"], predictions["svm"], strict=True)
+        ]
     report = {}
     for name, outputs in predictions.items():
         stats = score(gold, outputs)
         if name in systems and "latency_ms" in systems[name]:
             data = systems[name]
-            stats.update(
-                p50_ms=round(float(np.median(data["latency_ms"])), 3),
-                p95_ms=round(float(np.percentile(data["latency_ms"], 95)), 3),
-                peak_mib=round(data["peak_mib"], 1),
-            )
+            if data["latency_ms"]:
+                stats.update(
+                    p50_ms=round(float(np.median(data["latency_ms"])), 3),
+                    p95_ms=round(float(np.percentile(data["latency_ms"], 95)), 3),
+                )
+            if "peak_mib" in data:
+                stats["peak_mib"] = round(data["peak_mib"], 1)
         stats["slices"] = {}
         for style in sorted({r.metadata.style for r in rows}):
             ix = [i for i, r in enumerate(rows) if r.metadata.style == style]
@@ -151,6 +165,11 @@ def main():
             challenge(Path("data/challenge/shift.jsonl")),
             Path("data/challenge/shift.jsonl"),
             Path("reports/qwen-shift.json"),
+        ),
+        "field": (
+            challenge(Path("data/routing/field.jsonl")),
+            Path("data/routing/field.jsonl"),
+            Path("reports/qwen-field.json"),
         ),
     }
     if args.human:
@@ -203,6 +222,9 @@ def main():
                 )
                 systems[method] = json.loads(out.read_text())
             systems["qwen"] = json.loads(qwen.read_text())
+            constrained_path = Path(f"reports/qwen-gguf-constrained-{name}.json")
+            if constrained_path.exists():
+                systems["qwen_constrained"] = json.loads(constrained_path.read_text())
             if name == "shift":
                 systems["gemini"] = {
                     "rows": [

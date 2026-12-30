@@ -56,17 +56,26 @@ test("Both ten-field classifiers extract from the current message only", () => {
     );
   }
 });
-test("All five systems have the same denominators and valid scores", () => {
+test("All systems have the same denominators and valid scores across test, shift, and field", () => {
   const stats = JSON.parse(
     readFileSync(new URL("../demo/benchmark.json", import.meta.url)),
   );
   for (const [key, n] of [
     ["test", 600],
     ["shift", 50],
+    ["field", 150],
   ]) {
     const r = stats[key];
     assert.equal(r.n, n);
-    for (const name of ["knn", "svm", "minilm", "qwen", "hybrid"]) {
+    for (const name of [
+      "knn",
+      "svm",
+      "minilm",
+      "qwen",
+      "qwen_constrained",
+      "hybrid",
+      "hybrid_constrained",
+    ]) {
       const s = r.systems[name];
       assert.equal(Object.keys(s.correct).length, 10);
       assert.ok(s.exact <= s.valid && s.valid <= n);
@@ -74,6 +83,8 @@ test("All five systems have the same denominators and valid scores", () => {
         Object.values(s.correct).every((k) => s.exact <= k && k <= s.valid),
       );
     }
+    assert.equal(r.systems.qwen_constrained.valid, n);
+    assert.equal(r.systems.qwen_constrained.errors.rejected ?? 0, 0);
   }
 });
 import { buildRouter, decide } from "../demo/router.mjs";

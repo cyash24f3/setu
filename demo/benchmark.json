@@ -6,6 +6,7 @@
       "knn": {
         "valid": 600,
         "exact": 273,
+        "route": 557,
         "correct": {
           "intent": 579,
           "category": 570,
@@ -23,9 +24,9 @@
           "context": 280,
           "resolution": 66
         },
-        "p50_ms": 0.949,
-        "p95_ms": 1.271,
-        "peak_mib": 136.2,
+        "p50_ms": 1.988,
+        "p95_ms": 2.896,
+        "peak_mib": 133.4,
         "slices": {
           "balanced": {
             "n": 348,
@@ -48,6 +49,7 @@
       "svm": {
         "valid": 600,
         "exact": 501,
+        "route": 600,
         "correct": {
           "intent": 600,
           "category": 600,
@@ -63,9 +65,9 @@
         "errors": {
           "context": 99
         },
-        "p50_ms": 0.295,
-        "p95_ms": 0.318,
-        "peak_mib": 166.1,
+        "p50_ms": 0.675,
+        "p95_ms": 0.825,
+        "peak_mib": 165.9,
         "slices": {
           "balanced": {
             "n": 348,
@@ -88,6 +90,7 @@
       "minilm": {
         "valid": 600,
         "exact": 423,
+        "route": 599,
         "correct": {
           "intent": 599,
           "category": 600,
@@ -105,9 +108,9 @@
           "route": 1,
           "resolution": 2
         },
-        "p50_ms": 2.839,
-        "p95_ms": 3.259,
-        "peak_mib": 877.0,
+        "p50_ms": 41.163,
+        "p95_ms": 46.783,
+        "peak_mib": 571.9,
         "slices": {
           "balanced": {
             "n": 348,
@@ -130,6 +133,7 @@
       "qwen": {
         "valid": 575,
         "exact": 280,
+        "route": 518,
         "correct": {
           "intent": 563,
           "category": 527,
@@ -171,9 +175,53 @@
         },
         "product_hits": 112
       },
+      "qwen_constrained": {
+        "valid": 600,
+        "exact": 245,
+        "route": 529,
+        "correct": {
+          "intent": 575,
+          "category": 544,
+          "issue_type": 541,
+          "urgency": 517,
+          "sentiment": 492,
+          "language_mix": 422,
+          "order_id": 595,
+          "product_name": 587,
+          "payment_method": 585,
+          "resolution_requested": 598
+        },
+        "errors": {
+          "context": 307,
+          "entities": 32,
+          "route": 71,
+          "resolution": 2
+        },
+        "p50_ms": 2359.701,
+        "p95_ms": 2798.694,
+        "slices": {
+          "balanced": {
+            "n": 348,
+            "exact": 184,
+            "intent": 325
+          },
+          "english_dominant": {
+            "n": 104,
+            "exact": 61,
+            "intent": 103
+          },
+          "hindi_dominant": {
+            "n": 148,
+            "exact": 0,
+            "intent": 147
+          }
+        },
+        "product_hits": 113
+      },
       "hybrid": {
         "valid": 575,
         "exact": 436,
+        "route": 518,
         "correct": {
           "intent": 563,
           "category": 527,
@@ -211,6 +259,47 @@
           }
         },
         "product_hits": 112
+      },
+      "hybrid_constrained": {
+        "valid": 600,
+        "exact": 427,
+        "route": 529,
+        "correct": {
+          "intent": 575,
+          "category": 544,
+          "issue_type": 541,
+          "urgency": 600,
+          "sentiment": 510,
+          "language_mix": 591,
+          "order_id": 595,
+          "product_name": 587,
+          "payment_method": 585,
+          "resolution_requested": 598
+        },
+        "errors": {
+          "context": 99,
+          "entities": 32,
+          "route": 71,
+          "resolution": 2
+        },
+        "slices": {
+          "balanced": {
+            "n": 348,
+            "exact": 238,
+            "intent": 325
+          },
+          "english_dominant": {
+            "n": 104,
+            "exact": 77,
+            "intent": 103
+          },
+          "hindi_dominant": {
+            "n": 148,
+            "exact": 112,
+            "intent": 147
+          }
+        },
+        "product_hits": 113
       }
     },
     "exact_wins_over_svm": {
@@ -218,7 +307,9 @@
       "svm": 0,
       "minilm": 22,
       "qwen": 15,
-      "hybrid": 0
+      "qwen_constrained": 13,
+      "hybrid": 0,
+      "hybrid_constrained": 0
     },
     "sha256": "b1399fbeaf53c53ee024f19cd0cf592fedd51a51de31d9e30fac4f625bc537f7"
   },
@@ -229,6 +320,7 @@
       "knn": {
         "valid": 50,
         "exact": 3,
+        "route": 29,
         "correct": {
           "intent": 37,
           "category": 36,
@@ -247,9 +339,9 @@
           "resolution": 22,
           "entities": 16
         },
-        "p50_ms": 1.123,
-        "p95_ms": 1.582,
-        "peak_mib": 103.8,
+        "p50_ms": 5.67,
+        "p95_ms": 8.907,
+        "peak_mib": 100.3,
         "slices": {
           "correction": {
             "n": 12,
@@ -277,6 +369,7 @@
       "svm": {
         "valid": 50,
         "exact": 0,
+        "route": 30,
         "correct": {
           "intent": 38,
           "category": 35,
@@ -295,9 +388,9 @@
           "resolution": 27,
           "entities": 16
         },
-        "p50_ms": 0.321,
-        "p95_ms": 0.395,
-        "peak_mib": 166.2,
+        "p50_ms": 2.194,
+        "p95_ms": 2.684,
+        "peak_mib": 165.9,
         "slices": {
           "correction": {
             "n": 12,
@@ -325,6 +418,7 @@
       "minilm": {
         "valid": 50,
         "exact": 5,
+        "route": 27,
         "correct": {
           "intent": 36,
           "category": 32,
@@ -343,9 +437,9 @@
           "route": 23,
           "entities": 15
         },
-        "p50_ms": 2.761,
-        "p95_ms": 3.187,
-        "peak_mib": 874.6,
+        "p50_ms": 42.646,
+        "p95_ms": 66.205,
+        "peak_mib": 571.8,
         "slices": {
           "correction": {
             "n": 12,
@@ -373,6 +467,7 @@
       "qwen": {
         "valid": 30,
         "exact": 4,
+        "route": 24,
         "correct": {
           "intent": 29,
           "category": 27,
@@ -419,9 +514,104 @@
         },
         "product_hits": 4
       },
+      "qwen_constrained": {
+        "valid": 50,
+        "exact": 3,
+        "route": 24,
+        "correct": {
+          "intent": 40,
+          "category": 33,
+          "issue_type": 26,
+          "urgency": 22,
+          "sentiment": 32,
+          "language_mix": 13,
+          "order_id": 50,
+          "product_name": 45,
+          "payment_method": 49,
+          "resolution_requested": 36
+        },
+        "errors": {
+          "context": 46,
+          "route": 26,
+          "resolution": 14,
+          "entities": 6
+        },
+        "p50_ms": 2267.716,
+        "p95_ms": 2267.716,
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 3,
+            "intent": 11
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 0,
+            "intent": 9
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 0,
+            "intent": 12
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 0,
+            "intent": 8
+          }
+        },
+        "product_hits": 11
+      },
+      "gemini": {
+        "valid": 50,
+        "exact": 20,
+        "route": 46,
+        "correct": {
+          "intent": 47,
+          "category": 49,
+          "issue_type": 48,
+          "urgency": 39,
+          "sentiment": 43,
+          "language_mix": 35,
+          "order_id": 45,
+          "product_name": 49,
+          "payment_method": 50,
+          "resolution_requested": 44
+        },
+        "errors": {
+          "entities": 6,
+          "context": 26,
+          "resolution": 6,
+          "route": 4
+        },
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 1,
+            "intent": 12
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 7,
+            "intent": 11
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 7,
+            "intent": 12
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 5,
+            "intent": 12
+          }
+        },
+        "product_hits": 11
+      },
       "hybrid": {
         "valid": 30,
         "exact": 0,
+        "route": 24,
         "correct": {
           "intent": 29,
           "category": 27,
@@ -465,47 +655,48 @@
         },
         "product_hits": 4
       },
-      "gemini": {
+      "hybrid_constrained": {
         "valid": 50,
-        "exact": 20,
+        "exact": 0,
+        "route": 24,
         "correct": {
-          "intent": 47,
-          "category": 49,
-          "issue_type": 48,
-          "urgency": 39,
-          "sentiment": 43,
-          "language_mix": 35,
-          "order_id": 45,
-          "product_name": 49,
-          "payment_method": 50,
-          "resolution_requested": 44
+          "intent": 40,
+          "category": 33,
+          "issue_type": 26,
+          "urgency": 20,
+          "sentiment": 31,
+          "language_mix": 11,
+          "order_id": 50,
+          "product_name": 45,
+          "payment_method": 49,
+          "resolution_requested": 36
         },
         "errors": {
-          "entities": 6,
-          "context": 26,
-          "resolution": 6,
-          "route": 4
+          "context": 49,
+          "route": 26,
+          "resolution": 14,
+          "entities": 6
         },
         "slices": {
           "correction": {
             "n": 12,
-            "exact": 1,
-            "intent": 12
+            "exact": 0,
+            "intent": 11
           },
           "indirect": {
             "n": 12,
-            "exact": 7,
-            "intent": 11
+            "exact": 0,
+            "intent": 9
           },
           "mixed_script": {
             "n": 13,
-            "exact": 7,
+            "exact": 0,
             "intent": 12
           },
           "shorthand": {
             "n": 13,
-            "exact": 5,
-            "intent": 12
+            "exact": 0,
+            "intent": 8
           }
         },
         "product_hits": 11
@@ -516,9 +707,401 @@
       "svm": 0,
       "minilm": 5,
       "qwen": 4,
+      "qwen_constrained": 3,
+      "gemini": 20,
       "hybrid": 0,
-      "gemini": 20
+      "hybrid_constrained": 0
     },
     "sha256": "c2e52763099153f2bcb8d51697a465c1fecf2877ea480ab192e2a58578ee5314"
+  },
+  "field": {
+    "n": 150,
+    "products": 25,
+    "systems": {
+      "knn": {
+        "valid": 138,
+        "exact": 8,
+        "route": 75,
+        "correct": {
+          "intent": 101,
+          "category": 100,
+          "issue_type": 76,
+          "urgency": 75,
+          "sentiment": 98,
+          "language_mix": 50,
+          "order_id": 138,
+          "product_name": 120,
+          "payment_method": 137,
+          "resolution_requested": 62
+        },
+        "errors": {
+          "route": 63,
+          "context": 119,
+          "resolution": 76,
+          "entities": 19,
+          "rejected": 12
+        },
+        "p50_ms": 1.947,
+        "p95_ms": 2.897,
+        "peak_mib": 100.5,
+        "slices": {
+          "contrast": {
+            "n": 30,
+            "exact": 3,
+            "intent": 26
+          },
+          "conversation": {
+            "n": 30,
+            "exact": 1,
+            "intent": 17
+          },
+          "mixed_script": {
+            "n": 30,
+            "exact": 0,
+            "intent": 19
+          },
+          "multiple_clauses": {
+            "n": 30,
+            "exact": 4,
+            "intent": 21
+          },
+          "shorthand": {
+            "n": 30,
+            "exact": 0,
+            "intent": 18
+          }
+        },
+        "product_hits": 0
+      },
+      "svm": {
+        "valid": 150,
+        "exact": 4,
+        "route": 74,
+        "correct": {
+          "intent": 103,
+          "category": 102,
+          "issue_type": 75,
+          "urgency": 59,
+          "sentiment": 88,
+          "language_mix": 33,
+          "order_id": 150,
+          "product_name": 125,
+          "payment_method": 149,
+          "resolution_requested": 71
+        },
+        "errors": {
+          "route": 76,
+          "context": 139,
+          "resolution": 79,
+          "entities": 26
+        },
+        "p50_ms": 1.773,
+        "p95_ms": 2.304,
+        "peak_mib": 165.9,
+        "slices": {
+          "contrast": {
+            "n": 30,
+            "exact": 1,
+            "intent": 26
+          },
+          "conversation": {
+            "n": 30,
+            "exact": 0,
+            "intent": 18
+          },
+          "mixed_script": {
+            "n": 30,
+            "exact": 0,
+            "intent": 20
+          },
+          "multiple_clauses": {
+            "n": 30,
+            "exact": 3,
+            "intent": 22
+          },
+          "shorthand": {
+            "n": 30,
+            "exact": 0,
+            "intent": 17
+          }
+        },
+        "product_hits": 0
+      },
+      "minilm": {
+        "valid": 150,
+        "exact": 6,
+        "route": 62,
+        "correct": {
+          "intent": 87,
+          "category": 86,
+          "issue_type": 63,
+          "urgency": 61,
+          "sentiment": 79,
+          "language_mix": 94,
+          "order_id": 148,
+          "product_name": 125,
+          "payment_method": 146,
+          "resolution_requested": 75
+        },
+        "errors": {
+          "route": 88,
+          "context": 127,
+          "resolution": 75,
+          "entities": 31
+        },
+        "p50_ms": 30.476,
+        "p95_ms": 37.379,
+        "peak_mib": 571.4,
+        "slices": {
+          "contrast": {
+            "n": 30,
+            "exact": 1,
+            "intent": 24
+          },
+          "conversation": {
+            "n": 30,
+            "exact": 1,
+            "intent": 18
+          },
+          "mixed_script": {
+            "n": 30,
+            "exact": 1,
+            "intent": 14
+          },
+          "multiple_clauses": {
+            "n": 30,
+            "exact": 2,
+            "intent": 20
+          },
+          "shorthand": {
+            "n": 30,
+            "exact": 1,
+            "intent": 11
+          }
+        },
+        "product_hits": 0
+      },
+      "qwen": {
+        "valid": 86,
+        "exact": 5,
+        "route": 53,
+        "correct": {
+          "intent": 71,
+          "category": 71,
+          "issue_type": 61,
+          "urgency": 45,
+          "sentiment": 69,
+          "language_mix": 22,
+          "order_id": 85,
+          "product_name": 78,
+          "payment_method": 84,
+          "resolution_requested": 50
+        },
+        "errors": {
+          "route": 33,
+          "context": 76,
+          "resolution": 36,
+          "entities": 11,
+          "rejected": 64
+        },
+        "p50_ms": 2121.181,
+        "p95_ms": 2400.184,
+        "peak_mib": 1649.4,
+        "slices": {
+          "contrast": {
+            "n": 30,
+            "exact": 2,
+            "intent": 13
+          },
+          "conversation": {
+            "n": 30,
+            "exact": 0,
+            "intent": 12
+          },
+          "mixed_script": {
+            "n": 30,
+            "exact": 0,
+            "intent": 23
+          },
+          "multiple_clauses": {
+            "n": 30,
+            "exact": 3,
+            "intent": 11
+          },
+          "shorthand": {
+            "n": 30,
+            "exact": 0,
+            "intent": 12
+          }
+        },
+        "product_hits": 7
+      },
+      "qwen_constrained": {
+        "valid": 150,
+        "exact": 6,
+        "route": 86,
+        "correct": {
+          "intent": 123,
+          "category": 112,
+          "issue_type": 87,
+          "urgency": 61,
+          "sentiment": 121,
+          "language_mix": 31,
+          "order_id": 148,
+          "product_name": 143,
+          "payment_method": 135,
+          "resolution_requested": 98
+        },
+        "errors": {
+          "route": 64,
+          "context": 141,
+          "resolution": 52,
+          "entities": 23
+        },
+        "p50_ms": 2257.386,
+        "p95_ms": 2257.386,
+        "slices": {
+          "contrast": {
+            "n": 30,
+            "exact": 2,
+            "intent": 27
+          },
+          "conversation": {
+            "n": 30,
+            "exact": 0,
+            "intent": 25
+          },
+          "mixed_script": {
+            "n": 30,
+            "exact": 0,
+            "intent": 27
+          },
+          "multiple_clauses": {
+            "n": 30,
+            "exact": 4,
+            "intent": 23
+          },
+          "shorthand": {
+            "n": 30,
+            "exact": 0,
+            "intent": 21
+          }
+        },
+        "product_hits": 22
+      },
+      "hybrid": {
+        "valid": 86,
+        "exact": 3,
+        "route": 53,
+        "correct": {
+          "intent": 71,
+          "category": 71,
+          "issue_type": 61,
+          "urgency": 44,
+          "sentiment": 55,
+          "language_mix": 21,
+          "order_id": 85,
+          "product_name": 78,
+          "payment_method": 84,
+          "resolution_requested": 50
+        },
+        "errors": {
+          "context": 76,
+          "route": 33,
+          "resolution": 36,
+          "entities": 11,
+          "rejected": 64
+        },
+        "slices": {
+          "contrast": {
+            "n": 30,
+            "exact": 1,
+            "intent": 13
+          },
+          "conversation": {
+            "n": 30,
+            "exact": 0,
+            "intent": 12
+          },
+          "mixed_script": {
+            "n": 30,
+            "exact": 0,
+            "intent": 23
+          },
+          "multiple_clauses": {
+            "n": 30,
+            "exact": 2,
+            "intent": 11
+          },
+          "shorthand": {
+            "n": 30,
+            "exact": 0,
+            "intent": 12
+          }
+        },
+        "product_hits": 7
+      },
+      "hybrid_constrained": {
+        "valid": 150,
+        "exact": 4,
+        "route": 86,
+        "correct": {
+          "intent": 123,
+          "category": 112,
+          "issue_type": 87,
+          "urgency": 59,
+          "sentiment": 88,
+          "language_mix": 33,
+          "order_id": 148,
+          "product_name": 143,
+          "payment_method": 135,
+          "resolution_requested": 98
+        },
+        "errors": {
+          "context": 139,
+          "route": 64,
+          "resolution": 52,
+          "entities": 23
+        },
+        "slices": {
+          "contrast": {
+            "n": 30,
+            "exact": 2,
+            "intent": 27
+          },
+          "conversation": {
+            "n": 30,
+            "exact": 0,
+            "intent": 25
+          },
+          "mixed_script": {
+            "n": 30,
+            "exact": 0,
+            "intent": 27
+          },
+          "multiple_clauses": {
+            "n": 30,
+            "exact": 2,
+            "intent": 23
+          },
+          "shorthand": {
+            "n": 30,
+            "exact": 0,
+            "intent": 21
+          }
+        },
+        "product_hits": 22
+      }
+    },
+    "exact_wins_over_svm": {
+      "knn": 4,
+      "svm": 0,
+      "minilm": 3,
+      "qwen": 4,
+      "qwen_constrained": 4,
+      "hybrid": 2,
+      "hybrid_constrained": 2
+    },
+    "sha256": "bdd7e49c0e0dddef9813f2d402a0c477acadc21ee3168a4a17c3d30a5505134e"
   }
 }

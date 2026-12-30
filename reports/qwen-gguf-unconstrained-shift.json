@@ -1,0 +1,314 @@
+{
+  "backend": "llama-server-q8_0-lora-f16",
+  "constrained_decoding": false,
+  "concurrency": 4,
+  "valid": 28,
+  "total": 50,
+  "wall_seconds": 64.588,
+  "latency_ms": [
+    2573.654
+  ],
+  "p50_ms": 2573.65,
+  "rows": [
+    {
+      "id": "shift-00",
+      "text": "मेरा order #123456 किस stage पे है? ज़रा status बताना।",
+      "raw": "{\"intent\":\"order_inquiry\",\"category\":\"orders\",\"issue_type\":\"order_status\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":\"#123456\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 5175.66
+    },
+    {
+      "id": "shift-01",
+      "text": "ORD789012 3 din se dlyd h yrr, kb tk milega??",
+      "raw": "{\"intent\":\"order_inquiry\",\"category\":\"orders\",\"issue_type\":\"order_delayed\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":\"ORD789012\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 5837.07
+    },
+    {
+      "id": "shift-02",
+      "text": "Kal tak aa raha tha, aaj #445566 pe likha hai ki maine hi mana kar diya. Maine toh kuch nahi dabaya!",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"returns\",\"issue_type\":\"return_request\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"#445566\",\"product_name\":\"#445566\",\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 6402.62
+    },
+    {
+      "id": "shift-03",
+      "text": "Flat sahi hai, sorry, building hi galat likhi hai ORD112233 pe. Ab kya karu?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"orders\",\"issue_type\":\"wrong_address\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"ORD112233\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 5117.05
+    },
+    {
+      "id": "shift-04",
+      "text": "मेरा package ORD998877 कहाँ पहुँचा है? Tracking link दिख नहीं रहा।",
+      "raw": "{\"intent\":\"order_inquiry\",\"category\":\"orders\",\"issue_type\":\"track_package\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":\"ORD998877\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 5409.86
+    },
+    {
+      "id": "shift-05",
+      "text": "ORD556677 kb tak ayega? pls updt",
+      "raw": "{\"intent\":\"order_inquiry\",\"category\":\"orders\",\"issue_type\":\"expected_delivery\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":\"ORD556677\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 5350.73
+    },
+    {
+      "id": "shift-06",
+      "text": "Yoga Mat ke paise wapas aane ki baat thi do hafte pehle, ab kahan tak baat pahunchi?",
+      "raw": "{\"intent\":\"refund_request\",\"category\":\"refunds\",\"issue_type\":\"money_not_credited\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"Yoga Mat\",\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 4735.81
+    },
+    {
+      "id": "shift-07",
+      "text": "Bank galat tha, arre nahi, refund failed likha hai ORD334455 pe. Paise wapas do please.",
+      "raw": "{\"intent\":\"refund_request\",\"category\":\"refunds\",\"issue_type\":\"refund_failed\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"ORD334455\",\"product_name\":null,\"payment_method\":\"none\",\"resolution_requested\":\"refund\"}",
+      "ms": 5590.71
+    },
+    {
+      "id": "shift-08",
+      "text": "ORD101010 का refund अभी तक bank में नहीं दिखा। पैसे वापस दो।",
+      "raw": "{\"intent\":\"refund_request\",\"category\":\"refunds\",\"issue_type\":\"money_not_credited\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"ORD101010\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"refund\"}",
+      "ms": 6915.94
+    },
+    {
+      "id": "shift-09",
+      "text": "ORD222333 ka refnd abhi b pndng h, 10 din ho gye",
+      "raw": "{\"intent\":\"order_inquiry\",\"category\":\"orders\",\"issue_type\":\"order_status\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":\"ORD222333\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 6166.95
+    },
+    {
+      "id": "shift-10",
+      "text": "Blender vaapas le gaye the, jitne diye the uske aadhe hi laute. Baaki bhi bhej do.",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"returns\",\"issue_type\":\"damaged_product\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"Blender\",\"payment_method\":null,\"resolution_requested\":\"replacement\"}",
+      "ms": 5487.73
+    },
+    {
+      "id": "shift-11",
+      "text": "Double kata, ek sec, wallet balance hi wrong dikh raha after checkout. Why?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"payments\",\"issue_type\":\"wallet_issue\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"Double kata\",\"payment_method\":\"wallet\",\"resolution_requested\":\"none\"}",
+      "ms": 4623.09
+    },
+    {
+      "id": "shift-12",
+      "text": "ORD887766 पे timeout आया लेकिन पैसे कट गए। अभी वापस करो!",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"payments\",\"issue_type\":\"payment_timeout\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"ORD887766\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"refund\"}",
+      "ms": 5235.51
+    },
+    {
+      "id": "shift-13",
+      "text": "dlvry wale ne COD mna kr dia ORD445511 pe, kyu?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"orders\",\"issue_type\":\"payment_issue\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"ORD445511\",\"product_name\":null,\"payment_method\":\"cod\",\"resolution_requested\":\"none\"}",
+      "ms": 5280.6
+    },
+    {
+      "id": "shift-14",
+      "text": "Har mahine jo katna tha usse zyada dikha raha hai #990088 pe, hisaab samjhaoge?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"returns\",\"issue_type\":\"fake_product\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"#990088\",\"product_name\":\"#990088\",\"payment_method\":null,\"resolution_requested\":\"information\"}",
+      "ms": 6207.31
+    },
+    {
+      "id": "shift-15",
+      "text": "UPI se nahi, card se ek hi baar bhara aur do baar kat gaya. Refund it today!",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"payments\",\"issue_type\":\"card_charged_twice\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":\"card\",\"resolution_requested\":\"refund\"}",
+      "ms": 4452.81
+    },
+    {
+      "id": "shift-16",
+      "text": "ORD776655 के लिए UPI fail हुआ पर पैसे कट गए। आज ही लौटाओ।",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"payments\",\"issue_type\":\"upi_failed\",\"urgency\":\"high\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"ORD776655\",\"product_name\":null,\"payment_method\":\"upi\",\"resolution_requested\":\"refund\"}",
+      "ms": 5406.7
+    },
+    {
+      "id": "shift-17",
+      "text": "naye trimmer ki wrnty kaise claim kru pls btao",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"product_defect\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"trimmer\",\"payment_method\":null,\"resolution_requested\":\"information\"}",
+      "ms": 4805.09
+    },
+    {
+      "id": "shift-18",
+      "text": "Coffee Maker chalu karte hi khat khat karta hai aur ek boond bhi nahi nikalti.",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"coffee_machine\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"Coffee Maker\",\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4722.19
+    },
+    {
+      "id": "shift-19",
+      "text": "Kit missing thi, sorry mil gayi. AC lagane koi nahi aaya though. When are they coming?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"missing_product\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"AC\",\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 4916.4
+    },
+    {
+      "id": "shift-20",
+      "text": "ये Headphones असली नहीं लगते, build quality घटिया है। पैसे वापस दो।",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"fake_product\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"Headphones\",\"payment_method\":null,\"resolution_requested\":\"refund\"}",
+      "ms": 4861.72
+    },
+    {
+      "id": "shift-21",
+      "text": "Smart Watch k box m chrging cable nhi, naya piece bhejo",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"charging_cable_issue\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"Smart Watch\",\"payment_method\":null,\"resolution_requested\":\"replacement\"}",
+      "ms": 5359.39
+    },
+    {
+      "id": "shift-22",
+      "text": "shirt ka rang ghar pe kisi ko jama nahi, doosra wala mil sakta hai badle mein?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"returns\",\"issue_type\":\"color_mismatch\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"shirt\",\"payment_method\":null,\"resolution_requested\":\"replacement\"}",
+      "ms": 4781.37
+    },
+    {
+      "id": "shift-23",
+      "text": "Screen cracked, actually bilkul dead hai ab. Need a replacement today for ORD123.",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"cracked_screen\",\"urgency\":\"high\",\"sentiment\":\"negative\",\"language_mix\":\"english_dominant\",\"order_id\":\"ORD123\",\"product_name\":\"phone\",\"payment_method\":null,\"resolution_requested\":\"replacement\"}",
+      "ms": 5364.57
+    },
+    {
+      "id": "shift-24",
+      "text": "ORD554433 का return pickup कब होगा? कल से wait कर रहा हूँ।",
+      "raw": "{\"intent\":\"return_request\",\"category\":\"returns\",\"issue_type\":\"return_pickup\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":\"ORD554433\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 6082.08
+    },
+    {
+      "id": "shift-25",
+      "text": "Laptop ka screen tut k aya h, aaj hi rplcmnt do",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"screen_issue\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"Laptop\",\"payment_method\":null,\"resolution_requested\":\"replacement\"}",
+      "ms": 5032.0
+    },
+    {
+      "id": "shift-26",
+      "text": "Pair andar ja hi nahi raha in shoes mein. Ek number bade bhej do.",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"returns\",\"issue_type\":\"return_request\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"shoes\",\"payment_method\":null,\"resolution_requested\":\"replacement\"}",
+      "ms": 4829.12
+    },
+    {
+      "id": "shift-27",
+      "text": "City nahi, sorry street badalni hai #778899 pe. How do I update it?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"orders\",\"issue_type\":\"address_update\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"#778899\",\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 5429.28
+    },
+    {
+      "id": "shift-28",
+      "text": "मेरा पुराना नंबर बंद है। Profile में phone number कैसे बदलूँ?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"account\",\"issue_type\":\"phone_number_update\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4945.28
+    },
+    {
+      "id": "shift-29",
+      "text": "acct m naam chng krna h",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"account\",\"issue_type\":\"name_change\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4628.89
+    },
+    {
+      "id": "shift-30",
+      "text": "Password naya bhi bana liya, phir bhi apne khaate ke andar nahi ja pa raha. Kya karun?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"account\",\"issue_type\":\"login_issue\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4863.91
+    },
+    {
+      "id": "shift-31",
+      "text": "Code nahi aaya, wait aa gaya. OTP invalid every single time. Abhi batao kya karun!",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"orders\",\"issue_type\":\"order_not_received\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"status_update\"}",
+      "ms": 4974.41
+    },
+    {
+      "id": "shift-32",
+      "text": "मुझे email address बदलना है। How do I update it in my account?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"account\",\"issue_type\":\"email_update\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4915.83
+    },
+    {
+      "id": "shift-33",
+      "text": "ordr #123 ka cshbk kidhr gya?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"returns\",\"issue_type\":\"return_request\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":\"#123\",\"product_name\":\"cshbk\",\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 5578.58
+    },
+    {
+      "id": "shift-34",
+      "text": "Itne saal se yahin se le raha hu, kuch toh kam karoge na?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"returns\",\"issue_type\":\"return_request\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4720.95
+    },
+    {
+      "id": "shift-35",
+      "text": "Voucher hai, sorry expire ho gaya. First order pe thoda discount dedo?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"offers\",\"issue_type\":\"voucher_issue\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"discount\"}",
+      "ms": 4971.73
+    },
+    {
+      "id": "shift-36",
+      "text": "SAVE10 काम नहीं कर रहा। कोई दूसरा coupon मिलेगा?",
+      "raw": "{\"intent\":\"offers_request\",\"category\":\"offers\",\"issue_type\":\"coupon_issue\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"coupon\"}",
+      "ms": 4933.02
+    },
+    {
+      "id": "shift-37",
+      "text": "dusri site pe phone ssta h, same rate doge kya?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"offers\",\"issue_type\":\"price_match\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4850.11
+    },
+    {
+      "id": "shift-38",
+      "text": "Yeh French wali line Hindi mein kaise bolte hain?",
+      "raw": "{\"intent\":\"out_of_domain\",\"category\":\"ood\",\"issue_type\":\"translate_request\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4852.97
+    },
+    {
+      "id": "shift-39",
+      "text": "Kaun jeeta, wait abhi chal raha hai? What’s the score?",
+      "raw": "{\"intent\":\"out_of_domain\",\"category\":\"ood\",\"issue_type\":\"sports_score\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4871.08
+    },
+    {
+      "id": "shift-40",
+      "text": "Paneer tikka घर पे बनाने की recipe बताओ।",
+      "raw": "{\"intent\":\"out_of_domain\",\"category\":\"ood\",\"issue_type\":\"recipe_query\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4852.71
+    },
+    {
+      "id": "shift-41",
+      "text": "koi jk sunao yrr mood off h",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"orders\",\"issue_type\":\"order_status\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4852.14
+    },
+    {
+      "id": "shift-42",
+      "text": "Kal chhat pe kapde sukha doon ya phir paani girne wala hai?",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"products\",\"issue_type\":\"dry_fabric\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"kapde\",\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 5071.55
+    },
+    {
+      "id": "shift-43",
+      "text": "Investment nahi, actually zero cost hai! Ghar baithe roz kamao, join now!",
+      "raw": "{\"intent\":\"spam\",\"category\":\"spam\",\"issue_type\":\"earn_money\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4772.0
+    },
+    {
+      "id": "shift-44",
+      "text": "Free gift जीतने के लिए इस link पर click करो अभी! https://gift.example/",
+      "raw": "{\"intent\":\"spam\",\"category\":\"spam\",\"issue_type\":\"click_link\",\"urgency\":\"low\",\"sentiment\":\"neutral\",\"language_mix\":\"english_dominant\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4964.17
+    },
+    {
+      "id": "shift-45",
+      "text": "free gft k liye abi call kro hme",
+      "raw": "{\"intent\":\"complaint\",\"category\":\"offers\",\"issue_type\":\"free_shipping\",\"urgency\":\"low\",\"sentiment\":\"negative\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4751.46
+    },
+    {
+      "id": "shift-46",
+      "text": "Socha tha agle hafte aayega, aaj hi darwaaze pe tha. Dil khush ho gaya!",
+      "raw": "{\"intent\":\"praise\",\"category\":\"products\",\"issue_type\":null,\"urgency\":\"low\",\"sentiment\":\"positive\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4565.4
+    },
+    {
+      "id": "shift-47",
+      "text": "Quality kharab lag rahi thi, but I was wrong. This toaster is brilliant!",
+      "raw": "{\"intent\":\"praise\",\"category\":\"products\",\"issue_type\":null,\"urgency\":\"low\",\"sentiment\":\"positive\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":\"toaster\",\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 4485.51
+    },
+    {
+      "id": "shift-48",
+      "text": "आपकी support team ने बड़ी मदद की। Thanks for sorting it out!",
+      "raw": "{\"intent\":\"praise\",\"category\":\"none\",\"issue_type\":null,\"urgency\":\"low\",\"sentiment\":\"positive\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 3339.48
+    },
+    {
+      "id": "shift-49",
+      "text": "itni jldi refnd aa gya, thnx ji!",
+      "raw": "{\"intent\":\"praise\",\"category\":\"refunds\",\"issue_type\":null,\"urgency\":\"low\",\"sentiment\":\"positive\",\"language_mix\":\"balanced\",\"order_id\":null,\"product_name\":null,\"payment_method\":null,\"resolution_requested\":\"none\"}",
+      "ms": 3034.0
+    }
+  ]
+}

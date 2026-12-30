@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -85,8 +86,28 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--qwen", action="store_true")
     parser.add_argument("--gemini", action="store_true")
+    parser.add_argument(
+        "--vaahan",
+        default=None,
+        help="Base URL of a local vaahan server (e.g. http://127.0.0.1:7860).",
+    )
     args = parser.parse_args()
-    if args.qwen:
+    if args.vaahan:
+        endpoint = args.vaahan.rstrip("/") + "/v1/analyze"
+
+        def vaahan_runner(text: str) -> str:
+            req = urllib.request.Request(
+                endpoint,
+                data=json.dumps({"message": text}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                payload = json.load(resp)
+            return json.dumps(payload["result"], ensure_ascii=False, separators=(",", ":"))
+
+        RUNNERS["qwen"] = vaahan_runner
+    elif args.qwen:
         from record_qwen import ADAPTER, REVISION
 
         from setu.modeling import MODEL_A, MlxSetuModel
