@@ -34,3 +34,45 @@ test("Sparse classifier returns a grounded neighbour or abstains", () => {
   );
   assert.equal(predict("xyzzyz 123"), null);
 });
+
+import { buildExtractor } from "../demo/model.mjs";
+const linear = JSON.parse(
+  readFileSync(new URL("../demo/linear.json", import.meta.url)),
+);
+test("Both ten-field classifiers extract from the current message only", () => {
+  for (const weights of [undefined, linear]) {
+    const extract = buildExtractor(data, weights);
+    const r = extract(
+      "order ID #628117, delivery promised date se late ho gayi, GPay payment use kiya tha",
+    ).record;
+    assert.deepEqual(Object.keys(r), Object.keys(data.schema.properties));
+    assert.equal(r.order_id, "#628117");
+    assert.equal(r.payment_method, "upi");
+    assert.equal(r.product_name, null);
+    assert.equal(extract("xyzzyz 123"), null);
+    assert.equal(
+      extract("mera order abhi kis stage pe hai").record.order_id,
+      null,
+    );
+  }
+});
+test("All five systems have the same denominators and valid scores", () => {
+  const stats = JSON.parse(
+    readFileSync(new URL("../demo/benchmark.json", import.meta.url)),
+  );
+  for (const [key, n] of [
+    ["test", 600],
+    ["shift", 50],
+  ]) {
+    const r = stats[key];
+    assert.equal(r.n, n);
+    for (const name of ["knn", "svm", "minilm", "qwen", "hybrid"]) {
+      const s = r.systems[name];
+      assert.equal(Object.keys(s.correct).length, 10);
+      assert.ok(s.exact <= s.valid && s.valid <= n);
+      assert.ok(
+        Object.values(s.correct).every((k) => s.exact <= k && k <= s.valid),
+      );
+    }
+  }
+});

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>BoliDesk · Hinglish support lab</title>
+    <title>BoliDesk — Hinglish support desk</title>
     <meta
       name="description"
-      content="Classify Hinglish and English support requests in your browser and compare two recorded Qwen releases on 50 examples."
+      content="Turn fictional English and Hinglish messages into support records. Compare local classifiers and fine-tuned Qwen on ten fields."
     />
     <link rel="icon" href="icon.svg" />
     <link rel="stylesheet" href="style.css" />
@@ -14,190 +14,199 @@
   </head>
   <body>
     <header>
-      <nav>
-        <a class="brand" href="./"
-          ><img src="icon.svg" width="38" alt="" />BoliDesk</a
-        ><a href="#results">Evaluation</a
-        ><a href="https://github.com/cyash24f3/setu">GitHub ↗</a>
-      </nav>
-    </header>
-    <main>
-      <section class="intro">
-        <div>
-          <div class="kicker">
-            Hinglish + English &nbsp; / &nbsp; Support lab
-          </div>
-          <h1>What does the customer <em>need?</em></h1>
-          <p>
-            Try a support message, then inspect how the model handles mixed
-            language, spelling and missing details.
-          </p>
-        </div>
-        <svg viewBox="0 0 260 120" aria-hidden="true">
-          <g transform="rotate(-7 100 55)">
-            <rect
-              x="10"
-              y="10"
-              width="146"
-              height="75"
-              rx="25"
-              fill="#e0d8ff"
-            />
-            <path d="M30 73v28l32-26" fill="#e0d8ff" />
-            <path
-              d="M34 48v-6m12 20V30m12 39V22m12 33V37m12 22V31m12 40V20m12 36V34m12 16v-9"
-              stroke="#5841b2"
-              stroke-width="6"
-              stroke-linecap="round"
-            />
-          </g>
-          <g transform="rotate(7 190 78)">
-            <rect
-              x="132"
-              y="37"
-              width="118"
-              height="66"
-              rx="23"
-              fill="#c5f19e"
-            />
-            <path d="M226 98v20l-28-20" fill="#c5f19e" />
-            <path
-              d="M163 70h1m26 0h1m26 0h1"
-              stroke="#28583c"
-              stroke-width="11"
-              stroke-linecap="round"
-            />
-          </g>
-        </svg>
-      </section>
-      <div class="tabs">
-        <button aria-pressed="true" id="try">Try a message</button
-        ><button aria-pressed="false" id="compare">Compare Qwen runs</button>
+      <div class="wrap top">
+        <a href="#desk" class="brand"
+          ><img src="icon.svg" width="36" alt="" />BoliDesk</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#desk">Message desk</a><a href="#benchmarks">Benchmarks</a
+          ><a href="#runs">Qwen runs</a><a href="#collect">Contribute</a>
+        </nav>
+        <a class="repo" href="https://github.com/cyash24f3/setu"
+          >GitHub <span>↗</span></a
+        >
       </div>
-      <div id="status" role="status">Loading the training index…</div>
-      <div id="desk" hidden>
-        <div id="live" class="grid">
-          <form id="form" class="paper">
-            <div class="line">
-              <label for="message">Customer message</label
-              ><small id="counter"></small>
-            </div>
-            <textarea
-              required
-              minlength="3"
-              maxlength="600"
-              id="message"
-              rows="5"
-            >
-Mujhe help chahiye, refund ka current status kya hai?</textarea>
-            <div class="chips">
-              <button type="button">Payment failed</button
-              ><button type="button">Late delivery</button
-              ><button type="button">Refund status</button>
-            </div>
-            <div class="line action">
-              <button type="reset" class="quiet">Clear</button
-              ><button class="primary">Analyze message →</button>
-            </div>
-            <p class="note">
-              Text stays in this tab. Use fictional examples in English or
-              Romanized Hindi.
+    </header>
+    <main class="wrap">
+      <div id="load" role="status">Opening the desk…</div>
+      <section id="desk" hidden>
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><i></i> English &amp; Hinglish</div>
+            <h1>Message desk<span>.</span></h1>
+            <p>Turn a customer message into a ten-field support record.</p>
+          </div>
+          <img alt="" src="dispatch.svg" width="360" />
+        </div>
+        <div class="grid">
+          <div>
+            <form class="paper compose" id="form">
+              <div class="row">
+                <label class="heading" for="message">Incoming message</label
+                ><span class="mono" id="count"></span>
+              </div>
+              <textarea
+                required
+                minlength="3"
+                maxlength="600"
+                id="message"
+                rows="4"
+                placeholder="Type a fictional support message…"
+              >
+Mera order #582019 abhi tak nahi aaya. Delivery promised date se late ho gayi, please latest update share karo.</textarea>
+              <div class="row examples">
+                <small>Try</small><button type="button">Late delivery</button
+                ><button type="button">UPI failure</button
+                ><button type="button">Refund</button>
+              </div>
+              <div class="action row">
+                <label
+                  ><span class="sr">Model</span
+                  ><select id="model">
+                    <option value="svm">Linear SVM</option>
+                    <option value="knn">TF-IDF · kNN</option>
+                  </select></label
+                ><button class="primary">Analyze message <span>→</span></button>
+              </div>
+            </form>
+            <p class="privacy">
+              <svg viewBox="0 0 20 20" width="17" aria-hidden="true">
+                <path
+                  d="M4 9h12v9H4zm2 0V6a4 4 0 0 1 8 0v3m-4 3v3"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  fill="none"
+                /></svg
+              >Runs in this tab. Use fictional details only.
             </p>
-          </form>
-          <section class="paper output">
-            <div class="line">
-              <h2>Routing suggestion</h2>
-              <span class="tag">Browser model</span>
+            <div id="neighbor"></div>
+          </div>
+          <article class="paper receipt">
+            <div class="row">
+              <h2>Support record</h2>
+              <button class="quiet" id="copy"><span>⧉</span> Copy JSON</button>
             </div>
             <div id="prediction" aria-live="polite"></div>
-          </section>
+          </article>
         </div>
-        <div id="records" hidden class="grid">
-          <aside class="paper">
-            <span class="tag">Recorded inference</span>
-            <h2>50 held-out scenarios</h2>
-            <label for="case">Choose a message</label
-            ><select id="case"></select>
-            <blockquote id="quote"></blockquote>
-            <div class="line">
-              <button id="prev">← Previous</button
-              ><button id="next">Next →</button>
+      </section>
+      <section id="benchmarks" hidden>
+        <div class="sub">
+          <div class="eyebrow">Evaluation / 01</div>
+          <h1>Benchmarks<span>.</span></h1>
+          <p>
+            All ten fields must match. Rejections and abstentions count as
+            misses.
+          </p>
+        </div>
+        <div class="row switch">
+          <button data-set="test">600 synthetic test cases</button
+          ><button data-set="shift">50 unfamiliar messages</button>
+        </div>
+        <div id="metrics"></div>
+      </section>
+      <section id="runs" hidden>
+        <div class="sub">
+          <div class="eyebrow">Evaluation / 02</div>
+          <h1>Qwen runs<span>.</span></h1>
+          <p>
+            Compare recorded Q4 and Q8 releases with the synthetic reference,
+            field by field.
+          </p>
+        </div>
+        <div class="paper pad">
+          <div class="row">
+            <select id="case" aria-label="Scenario"></select>
+            <div class="row">
+              <button class="quiet" id="prev" aria-label="Previous case">
+                ←</button
+              ><span class="mono" id="position"></span
+              ><button class="quiet" id="next" aria-label="Next case">→</button>
             </div>
-            <p class="note">
-              The same adapter ran against two quantized Qwen3.5-2B base models.
-              Orange cells differ from the synthetic label. A rejected record
-              failed validation.
+          </div>
+          <blockquote id="quote"></blockquote>
+          <div class="scroll"><table id="cases"></table></div>
+          <p class="note">
+            Shaded cells differ from the reference. A rejected record scores
+            zero across all ten fields.
+          </p>
+        </div>
+      </section>
+      <section id="collect" hidden>
+        <div class="sub">
+          <div class="eyebrow">Independent evaluation</div>
+          <h1>Contribute<span>.</span></h1>
+          <p>
+            Write an original, fictional message or label a writer’s file
+            without seeing any model output.
+          </p>
+        </div>
+        <div class="grid">
+          <form class="paper pad" id="author">
+            <h2>Write a message</h2>
+            <p>
+              Use everyday Hinglish in your own words. Leave out real names,
+              phone numbers and order details.
             </p>
-            <button id="download">Download case ↓</button>
-          </aside>
-          <section class="paper compare">
-            <h2>Field comparison</h2>
-            <p id="delta"></p>
-            <div class="scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Field</th>
-                    <th>Reference</th>
-                    <th>Q4_K_M</th>
-                    <th>Q8_0</th>
-                  </tr>
-                </thead>
-                <tbody id="rows"></tbody>
-              </table>
+            <label
+              >Writer alias<input
+                name="author"
+                required
+                pattern="[a-zA-Z0-9_\-]{2,32}"
+                placeholder="e.g. writer07"
+            /></label>
+            <label
+              >Original message<textarea
+                required
+                name="text"
+                minlength="12"
+                maxlength="600"
+                rows="4"
+              ></textarea>
+            </label>
+            <label class="check"
+              ><input type="checkbox" required />I wrote this independently, without automation
+              or templates, and consent to its use in evaluation.</label
+            >
+            <button class="primary">Download message ↓</button>
+            <p class="note">
+              Give the same file to two independent reviewers. Nothing is
+              uploaded.
+            </p>
+          </form>
+          <form class="paper pad" id="review">
+            <h2>Label a message</h2>
+            <p>
+              Choose a writer’s JSON file and follow the
+              <a
+                href="https://github.com/cyash24f3/setu/blob/main/docs/ANNOTATION_GUIDE.md"
+                >annotation guide ↗</a
+              >.
+            </p>
+            <input
+              type="file"
+              id="upload"
+              accept=".json"
+              aria-label="Message file"
+            />
+            <p id="source" role="status"></p>
+            <div id="labels" hidden>
+              <label
+                >Reviewer alias<input
+                  name="reviewer"
+                  pattern="[a-zA-Z0-9_\-]{2,32}"
+                  required
+              /></label>
+              <div id="fields"></div>
+              <button class="primary">Download labels ↓</button>
             </div>
-          </section>
+          </form>
         </div>
-      </div>
-      <details>
-        <summary>How the browser classifier works</summary>
-        <p>
-          The browser builds a word and character trigram TF-IDF index from
-          4,800 synthetic training messages. Nine nearest neighbors vote on the
-          intent, category and issue. Weak matches can return no suggestion.
-          Similarity measures shared features. It does not give a probability of
-          correctness.
-        </p>
-        <p>
-          The comparison tab shows saved Qwen outputs. To run the full ten-field
-          model on new messages, use the
-          <a href="https://github.com/cyash24f3/vaahan"
-            >local inference service ↗</a
-          >.
-        </p>
-      </details>
-      <section id="results">
-        <div class="line">
-          <h2>Qwen3.5-2B · MLX adapter</h2>
-          <a
-            href="https://github.com/cyash24f3/setu/blob/HEAD/reports/RESULTS.md"
-            >Full report ↗</a
-          >
-        </div>
-        <div class="stats">
-          <div>Intent accuracy<strong>94.33%</strong></div>
-          <div>Schema valid<strong>96.33%</strong></div>
-          <div>Language mix<strong>68.50%</strong></div>
-          <div>All fields correct<strong>46.67%</strong></div>
-        </div>
-        <p class="note">
-          Recorded on 600 held-out synthetic messages. The 50-case portability
-          comparison uses a different runtime.
-        </p>
-        <p class="note">
-          <b>Browser baseline</b> · On the same synthetic test split, 557 of 600
-          predictions matched all three routing fields. This smaller task
-          excludes the other seven fields.
-          <a
-            href="https://github.com/cyash24f3/setu/blob/HEAD/reports/browser.json"
-            >See counts ↗</a
-          >
-        </p>
       </section>
     </main>
-    <footer>
-      Yash Chavan
-      <a href="https://github.com/cyash24f3/vaahan">Serving code ↗</a>
+    <footer class="wrap row">
+      <span>BoliDesk &nbsp; / &nbsp; Support language lab</span
+      ><a href="https://github.com/cyash24f3/vaahan">Inference service ↗</a>
     </footer>
   </body>
 </html>

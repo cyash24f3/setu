@@ -1,143 +1,467 @@
-import { buildIndex } from "./model.mjs";
+import { buildExtractor } from "./model.mjs";
 const $ = (id) => document.getElementById(id);
 const human = (s) =>
   s == null
     ? "—"
     : s
         .replaceAll("_", " ")
-        .replace(/\b(upi|otp|emi|cod|ood)\b/g, (m) => m.toUpperCase());
-const el = (tag, text) => {
-  const e = document.createElement(tag);
-  e.textContent = text;
-  return e;
+        .replace(/^./, (c) => c.toUpperCase())
+        .replace(/\b(upi|cod|otp|emi|ood)\b/gi, (w) => w.toUpperCase());
+const labels = {
+  order_id: "Order ID",
+  language_mix: "Language mix",
+  resolution_requested: "Requested action",
 };
-const message = $("message");
-function init({ examples, cases }) {
-  const predict = buildIndex(examples);
-  const count = () =>
-    ($("counter").textContent = message.value.length + " / 600");
-  function run() {
-    count();
-    const answer = $("prediction");
-    answer.replaceChildren();
-    const r = predict(message.value);
-    if (!r) {
-      answer.append(
+const label = (k) => labels[k] ?? human(k);
+const names = {
+  knn: "TF-IDF · 9 neighbors",
+  svm: "Linear SVM",
+  minilm: "MiniLM + SVM",
+  qwen: "Qwen 2B · LoRA",
+  hybrid: "Qwen + SVM context",
+  gemini: "Gemini 3.5 Flash Lite",
+};
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function show() {
+  const links = [...document.querySelectorAll("nav a")];
+  const hash = links.some((a) => a.hash === location.hash)
+    ? location.hash
+    : "#desk";
+  for (const a of links) {
+    const active = a.hash === hash;
+    if (active) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+    $(a.hash.slice(1)).hidden = !active;
+  }
+  window.scrollTo(0, 0);
+}
+function desk(data, linear) {
+  const predict = {
+    svm: buildExtractor(data, linear),
+    knn: buildExtractor(data),
+  };
+  const message = $("message"),
+    first = message.defaultValue;
+  let record,
+    timeout,
+    version = 0;
+  const onDevice = document.querySelector(".privacy").lastChild;
+  const localNotice = onDevice.textContent;
+  if (location.host === "127.0.0.1:8766") {
+    load("/models")
+      .then((models) => {
+        for (const k of models)
+          if (["qwen", "gemini"].includes(k))
+            $("model").add(
+              new Option(k === "gemini" ? "Gemini · cloud" : "Qwen · local", k),
+            );
+      })
+      .catch(() => {});
+  }
+  function reset() {
+    $("count").textContent = message.value.length + " / 600";
+    version++;
+    clearTimeout(timeout);
+    $("copy").textContent = "⧉ Copy JSON";
+    record = null;
+    $("copy").disabled = true;
+    $("neighbor").replaceChildren();
+    $("prediction").replaceChildren(
+      el("p", "Analyze the message to refresh this record."),
+    );
+  }
+  async function run() {
+    reset();
+    const model = $("model").value,
+      text = message.value.trim(),
+      output = $("prediction");
+    const current = version,
+      t = performance.now();
+    let result;
+    if (predict[model]) result = predict[model](text);
+    else if (text.length >= 3) {
+      output.textContent = "Reading the message…";
+      try {
+        const r = await fetch("/extract", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model, text }),
+        });
+        if (current !== version) return;
+        if (!r.ok) {
+          output.textContent =
+            r.status === 422
+              ? "The model returned an invalid record. No fields were filled."
+              : r.status === 429
+                ? "The model is busy. Try again in a moment."
+                : "The model is unavailable. Check the local service or choose a browser classifier.";
+          return;
+        }
+        result = { record: await r.json() };
+        if (current !== version) return;
+      } catch {
+        if (current === version)
+          output.textContent = "Could not reach the local service.";
+        return;
+      }
+    }
+    const ms = performance.now() - t;
+    if (!result || message.value.trim().length < 3) {
+      output.replaceChildren(
         el(
           "p",
-          "No close match. Try describing a payment, order or refund in a little more detail.",
+          "No usable match. Add a few words about the issue, then try again.",
         ),
       );
       return;
     }
-    const dl = el("dl", "");
-    for (const [key, v] of Object.entries({
-      Intent: r.intent,
-      Category: r.category,
-      Issue: r.issue_type,
-    })) {
-      dl.append(el("dt", key), el("dd", human(v)));
-    }
-    answer.append(
-      dl,
+    record = result.record;
+    $("copy").disabled = false;
+    const route = el("div", undefined, "route");
+    route.append(
       el(
-        "small",
-        "Closest example for this route · " + r.similarity + " similarity",
+        "span",
+        human(record.category) !== "—" ? human(record.category) : "Unassigned",
+        "tag",
       ),
-      el("blockquote", r.example),
+      el("strong", human(record.issue_type ?? record.intent)),
     );
+    const list = el("dl");
+    for (const [key, value] of Object.entries(record)) {
+      if (["category", "issue_type"].includes(key)) continue;
+      const pair = el("div", undefined, "pair");
+      const v = ["order_id", "product_name"].includes(key)
+        ? value
+        : human(value);
+      pair.append(
+        el("dt", label(key)),
+        el("dd", value == null ? "Not found" : v, value == null ? "empty" : ""),
+      );
+      list.append(pair);
+    }
+    output.replaceChildren(
+      route,
+      list,
+      el(
+        "p",
+        names[model] + " · " + ms.toFixed(1) + " ms · 10 fields",
+        "credit",
+      ),
+    );
+    if (predict[model] && (!result.similarity || result.similarity < 0.32))
+      output.prepend(
+        el(
+          "p",
+          "Weak match to training examples. Review the fields before use.",
+          "warn",
+        ),
+      );
+    if (result.example)
+      $("neighbor").append(
+        el(
+          "div",
+          "Related training example · " +
+            result.similarity.toFixed(2) +
+            " similarity",
+          "mono",
+        ),
+        el("p", result.example),
+      );
   }
-  message.oninput = () => {
-    count();
-    $("prediction").replaceChildren(
-      el("p", "Analyze the edited message to refresh the suggestion."),
-    );
-  };
+  message.oninput = reset;
   $("form").onsubmit = (e) => {
     e.preventDefault();
     run();
   };
-  $("form").onreset = (e) => {
-    e.preventDefault();
-    message.value = "";
-    message.oninput();
-    message.focus();
-  };
-  document.querySelectorAll(".chips button").forEach(
+  function refresh() {
+    const model = $("model").value;
+    onDevice.textContent =
+      model === "gemini"
+        ? "Analyze sends this fictional message to Google AI Studio."
+        : model === "qwen"
+          ? "Runs on this Mac. Use fictional details only."
+          : localNotice;
+    if (model === "gemini") reset();
+    else run();
+  }
+  $("model").onchange = refresh;
+  document.querySelectorAll(".examples button").forEach(
     (b, i) =>
       (b.onclick = () => {
         message.value = [
-          "UPI keeps failing at checkout",
-          "Delivery promised date se late ho gayi",
-          "Mujhe help chahiye, refund ka current status kya hai?",
+          first,
+          "UPI se payment fail ho rahi hai, please check karke batao.",
+          "Refund ka current status kya hai? Mera order ORD728194, payment credit card se ki thi.",
         ][i];
-        run();
+        refresh();
       }),
   );
-  cases.sort((a, b) => a.topic.localeCompare(b.topic));
-  cases.forEach((c, i) => $("case").add(new Option(human(c.topic), i)));
-  function show(i) {
-    const index = (i + cases.length) % cases.length;
-    $("case").selectedIndex = index;
-    const c = cases[index];
-    $("quote").textContent = c.text;
-    const tally = (k) =>
-      c[k]
-        ? Object.keys(c.gold).filter((f) => c[k][f] === c.gold[f]).length +
-          "/10"
-        : "rejected";
-    $("delta").textContent =
-      "Q4 " +
-      tally("q4km") +
-      "  ·  Q8 " +
-      tally("q8") +
-      "  ·  Case " +
-      (index + 1) +
-      " of 50";
-    $("rows").replaceChildren();
-    for (const [field, v] of Object.entries(c.gold)) {
-      const row = el("tr", "");
-      row.append(el("th", human(field)), el("td", human(v)));
-      for (const k of ["q4km", "q8"]) {
-        const val = c[k]?.[field],
-          td = el("td", c[k] ? human(val) : "Rejected");
-        if (val !== v) {
-          td.className = "diff";
-          td.textContent += " ≠";
-        }
-        row.append(td);
-      }
-      $("rows").append(row);
+  $("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(record, null, 2));
+      $("copy").textContent = "Copied ✓";
+    } catch {
+      download("support-record.json", record);
+      $("copy").textContent = "Downloaded";
     }
-    $("download").onclick = () => {
-      const link = el("a", "");
-      link.download = "bolidesk-" + c.topic + ".json";
-      link.href = URL.createObjectURL(
-        new Blob([JSON.stringify(c, null, 2)], { type: "application/json" }),
-      );
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    };
-  }
-  $("case").onchange = () => show($("case").selectedIndex);
-  $("prev").onclick = () => show($("case").selectedIndex - 1);
-  $("next").onclick = () => show($("case").selectedIndex + 1);
-  for (const id of ["try", "compare"])
-    $(id).onclick = () => {
-      for (const k of ["try", "compare"])
-        $(k).setAttribute("aria-pressed", String(k === id));
-      $("live").hidden = id !== "try";
-      $("records").hidden = id === "try";
-    };
-  show(cases.findIndex((c) => c.topic === "refund_status"));
+    clearTimeout(timeout);
+    timeout = setTimeout(() => ($("copy").textContent = "⧉ Copy JSON"), 1700);
+  };
   run();
-  $("status").hidden = true;
-  $("desk").hidden = false;
 }
-fetch("./data.json")
-  .then((r) => r.json())
-  .then(init)
-  .catch(() => {
-    $("status").textContent =
-      "The example index failed to load. Refresh to retry.";
-  });
+function table(root, headers, rows) {
+  const head = el("tr");
+  for (const h of headers) head.append(el("th", h));
+  const body = el("tbody");
+  for (const values of rows) {
+    const row = el("tr");
+    for (const v of values)
+      row.append(v instanceof HTMLElement ? v : el("td", v));
+    body.append(row);
+  }
+  const thead = el("thead");
+  thead.append(head);
+  root.replaceChildren(thead, body);
+}
+function runs(cases) {
+  cases.sort((a, b) => a.topic.localeCompare(b.topic));
+  const select = $("case");
+  cases.forEach((c, i) => select.add(new Option(human(c.topic), i)));
+  function render(i) {
+    const n = (i + cases.length) % cases.length,
+      c = cases[n];
+    select.value = n;
+    $("position").textContent = n + 1 + " / " + cases.length;
+    $("quote").textContent = c.text;
+    const fields = Object.keys(c.gold);
+    const score = (k) =>
+      c[k]
+        ? fields.filter((f) => c[k][f] === c.gold[f]).length + "/10"
+        : "Rejected";
+    table(
+      $("cases"),
+      ["Field", "Reference", "Q4 · " + score("q4km"), "Q8 · " + score("q8")],
+      fields.map((f) => [
+        label(f),
+        ...["gold", "q4km", "q8"].map((key) => {
+          const value = c[key]?.[f];
+          return el(
+            "td",
+            !c[key]
+              ? "Rejected"
+              : f === "product_name"
+                ? (value ?? "—")
+                : human(value),
+            value === c.gold[f] ? "" : "miss",
+          );
+        }),
+      ]),
+    );
+  }
+  select.onchange = () => render(+select.value);
+  $("next").onclick = () => render(+select.value + 1);
+  $("prev").onclick = () => render(+select.value - 1);
+  render(0);
+}
+function benchmark(data) {
+  const buttons = document.querySelectorAll("[data-set]");
+  function render(key) {
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.set === key),
+    );
+    const { systems, n, products } = data[key],
+      entries = Object.entries(systems);
+    const pct = (x) => ((100 * x) / n).toFixed(1) + "%";
+    const container = $("metrics");
+    container.replaceChildren();
+    function panel(title, headers, rows, note) {
+      const box = el("article", undefined, "paper pad"),
+        scroll = el("div", undefined, "scroll"),
+        t = el("table");
+      table(t, headers, rows);
+      scroll.append(t);
+      box.append(el("h2", title), scroll, el("p", note, "note"));
+      container.append(box);
+    }
+    const heads = ["Field", ...entries.map(([id]) => names[id])];
+    panel(
+      "Complete records",
+      ["System", "Exact match", "Intent", "Valid", "Products found"],
+      entries.map(([id, r]) => {
+        const td = el("td", r.exact + " / " + n + " · " + pct(r.exact)),
+          bar = el("span", undefined, "bar"),
+          fill = el("b");
+        fill.style.width = pct(r.exact);
+        bar.append(fill);
+        td.append(bar);
+        return [
+          names[id],
+          td,
+          pct(r.correct.intent),
+          pct(r.valid),
+          r.product_hits + " / " + products,
+        ];
+      }),
+      key === "test"
+        ? "Held-out template families from the original synthetic generator. Labels can depend on repeated wording. Product hits count only messages with a named product."
+        : "Synthetic challenge with provisional labels. Each scenario appears once. Products are outside the training catalog. Gemini 3.5 saw groups of ten messages and the annotation guide. Its results are exploratory.",
+    );
+    panel(
+      "Accuracy by field",
+      heads,
+      Object.keys(systems.svm.correct).map((k) => [
+        label(k),
+        ...entries.map(([, r]) => pct(r.correct[k])),
+      ]),
+      "The hybrid keeps valid Qwen outputs and uses the SVM for urgency, sentiment and language mix. Rejected outputs stay rejected.",
+    );
+    panel(
+      key === "test"
+        ? "Complete records by language"
+        : "Complete records by writing style",
+      ["Group", ...heads.slice(1)],
+      Object.keys(systems.svm.slices).map((k) => [
+        human(k),
+        ...entries.map(([, r]) => r.slices[k].exact + " / " + r.slices[k].n),
+      ]),
+      key === "test"
+        ? "Language labels come from the dataset generator."
+        : "Style groups contain different scenarios. These small samples cannot isolate a style effect.",
+    );
+    panel(
+      "Error counts",
+      ["Type", ...heads.slice(1)],
+      ["route", "context", "entities", "resolution", "rejected"].map((k) => [
+        human(k),
+        ...entries.map(([, r]) => r.errors[k] ?? 0),
+      ]),
+      "One valid record can have errors in several groups. Context covers urgency, sentiment and language mix.",
+    );
+    panel(
+      "Local performance",
+      ["System", "Median", "95th percentile", "Peak process RSS"],
+      entries
+        .filter(([, r]) => r.peak_mib)
+        .map(([id, r]) => [
+          names[id],
+          r.p50_ms + " ms",
+          r.p95_ms + " ms",
+          r.peak_mib + " MiB",
+        ]),
+      "Apple M5 Air · 24 GB. Thirty warm single-message validation calls. Peak memory includes loading, any fitting and evaluation. Qwen uses batched evaluation. Hybrid uses recorded outputs and has no independent timing.",
+    );
+  }
+  buttons.forEach((b) => (b.onclick = () => render(b.dataset.set)));
+  render("test");
+}
+function download(name, data) {
+  const a = el("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+  );
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function collect(schema) {
+  const author = $("author"),
+    form = $("review");
+  let item;
+  author.onsubmit = (e) => {
+    e.preventDefault();
+    const { author: alias, text } = Object.fromEntries(new FormData(author));
+    if (text.trim().length < 12) return alert("Please add more detail.");
+    const id = crypto.randomUUID();
+    download("message-" + id + ".json", {
+      author: alias,
+      id,
+      text: text.trim(),
+      consent: true,
+    });
+  };
+  for (const [key, spec] of Object.entries(schema.properties)) {
+    const nullable = !!spec.anyOf,
+      ref = (spec.anyOf?.[0] ?? spec).$ref;
+    const wrap = el("label", label(key)),
+      input = el(ref ? "select" : "input");
+    if (ref) {
+      input.add(new Option("Choose…", ""));
+      input.required = true;
+      if (nullable) input.add(new Option("None", "null"));
+      for (const value of schema.$defs[ref.split("/").pop()].enum)
+        input.add(new Option(human(value), value));
+    } else input.placeholder = "Exact phrase or blank";
+    input.name = key;
+    wrap.append(input);
+    $("fields").append(wrap);
+  }
+  $("upload").onchange = async (e) => {
+    $("labels").hidden = true;
+    item = null;
+    try {
+      const file = e.target.files[0];
+      if (!file || file.size > 12000) throw Error();
+      const d = JSON.parse(await file.text());
+      if (
+        !d.consent ||
+        !d.author ||
+        !d.id ||
+        typeof d.text !== "string" ||
+        d.text.length < 12 ||
+        d.text.length > 600
+      )
+        throw Error();
+      item = d;
+      $("source").textContent = d.text;
+      for (const i of $("labels").querySelectorAll("input,select"))
+        i.value = "";
+      $("labels").hidden = false;
+    } catch {
+      $("source").textContent =
+        "Choose an original message file exported from this page.";
+    }
+  };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    if (!item) return;
+    const { reviewer, ...fields } = Object.fromEntries(new FormData(form));
+    if (reviewer.toLowerCase() === item.author.toLowerCase())
+      return alert("Please use a separate reviewer.");
+    for (const key of Object.keys(fields))
+      if (!fields[key].trim() || fields[key] === "null") fields[key] = null;
+    for (const k of ["order_id", "product_name"])
+      if (fields[k] && !item.text.includes(fields[k]))
+        return alert("Copy " + label(k) + " exactly from the message.");
+    download("labels-" + item.id + "-" + reviewer + ".json", {
+      ...item,
+      reviewer,
+      labels: fields,
+    });
+  };
+}
+async function load(file) {
+  const r = await fetch(file);
+  if (!r.ok) throw Error(file);
+  return r.json();
+}
+try {
+  const [data, linear, stats] = await Promise.all(
+    ["data.json", "linear.json", "benchmark.json"].map(load),
+  );
+  desk(data, linear);
+  runs(data.cases);
+  benchmark(stats);
+  collect(data.schema);
+  $("load").hidden = true;
+  window.onhashchange = show;
+  show();
+} catch (err) {
+  console.error(err);
+  $("load").textContent =
+    "Could not open the model files. Refresh the page to retry.";
+}

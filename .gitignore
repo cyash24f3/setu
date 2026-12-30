@@ -23,3 +23,8 @@ data/processed/*
 !data/generated/.gitkeep
 !data/processed/.gitkeep
 
+
+# Private messages and reviewer exports
+private/
+labels-*.json
+message-*.json

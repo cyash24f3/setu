@@ -1,0 +1,524 @@
+{
+  "test": {
+    "n": 600,
+    "products": 113,
+    "systems": {
+      "knn": {
+        "valid": 600,
+        "exact": 273,
+        "correct": {
+          "intent": 579,
+          "category": 570,
+          "issue_type": 566,
+          "urgency": 484,
+          "sentiment": 491,
+          "language_mix": 471,
+          "order_id": 600,
+          "product_name": 600,
+          "payment_method": 600,
+          "resolution_requested": 534
+        },
+        "errors": {
+          "route": 43,
+          "context": 280,
+          "resolution": 66
+        },
+        "p50_ms": 0.949,
+        "p95_ms": 1.271,
+        "peak_mib": 136.2,
+        "slices": {
+          "balanced": {
+            "n": 348,
+            "exact": 189,
+            "intent": 329
+          },
+          "english_dominant": {
+            "n": 104,
+            "exact": 65,
+            "intent": 104
+          },
+          "hindi_dominant": {
+            "n": 148,
+            "exact": 19,
+            "intent": 146
+          }
+        },
+        "product_hits": 113
+      },
+      "svm": {
+        "valid": 600,
+        "exact": 501,
+        "correct": {
+          "intent": 600,
+          "category": 600,
+          "issue_type": 600,
+          "urgency": 600,
+          "sentiment": 510,
+          "language_mix": 591,
+          "order_id": 600,
+          "product_name": 600,
+          "payment_method": 600,
+          "resolution_requested": 600
+        },
+        "errors": {
+          "context": 99
+        },
+        "p50_ms": 0.295,
+        "p95_ms": 0.318,
+        "peak_mib": 166.1,
+        "slices": {
+          "balanced": {
+            "n": 348,
+            "exact": 291,
+            "intent": 348
+          },
+          "english_dominant": {
+            "n": 104,
+            "exact": 91,
+            "intent": 104
+          },
+          "hindi_dominant": {
+            "n": 148,
+            "exact": 119,
+            "intent": 148
+          }
+        },
+        "product_hits": 113
+      },
+      "minilm": {
+        "valid": 600,
+        "exact": 423,
+        "correct": {
+          "intent": 599,
+          "category": 600,
+          "issue_type": 599,
+          "urgency": 570,
+          "sentiment": 495,
+          "language_mix": 539,
+          "order_id": 600,
+          "product_name": 600,
+          "payment_method": 600,
+          "resolution_requested": 598
+        },
+        "errors": {
+          "context": 175,
+          "route": 1,
+          "resolution": 2
+        },
+        "p50_ms": 2.839,
+        "p95_ms": 3.259,
+        "peak_mib": 877.0,
+        "slices": {
+          "balanced": {
+            "n": 348,
+            "exact": 270,
+            "intent": 347
+          },
+          "english_dominant": {
+            "n": 104,
+            "exact": 76,
+            "intent": 104
+          },
+          "hindi_dominant": {
+            "n": 148,
+            "exact": 77,
+            "intent": 148
+          }
+        },
+        "product_hits": 113
+      },
+      "qwen": {
+        "valid": 575,
+        "exact": 280,
+        "correct": {
+          "intent": 563,
+          "category": 527,
+          "issue_type": 571,
+          "urgency": 523,
+          "sentiment": 478,
+          "language_mix": 410,
+          "order_id": 575,
+          "product_name": 574,
+          "payment_method": 575,
+          "resolution_requested": 574
+        },
+        "errors": {
+          "context": 270,
+          "route": 57,
+          "rejected": 25,
+          "entities": 1,
+          "resolution": 1
+        },
+        "p50_ms": 605.723,
+        "p95_ms": 714.543,
+        "peak_mib": 1804.4,
+        "slices": {
+          "balanced": {
+            "n": 348,
+            "exact": 228,
+            "intent": 320
+          },
+          "english_dominant": {
+            "n": 104,
+            "exact": 52,
+            "intent": 98
+          },
+          "hindi_dominant": {
+            "n": 148,
+            "exact": 0,
+            "intent": 145
+          }
+        },
+        "product_hits": 112
+      },
+      "hybrid": {
+        "valid": 575,
+        "exact": 436,
+        "correct": {
+          "intent": 563,
+          "category": 527,
+          "issue_type": 571,
+          "urgency": 575,
+          "sentiment": 489,
+          "language_mix": 566,
+          "order_id": 575,
+          "product_name": 574,
+          "payment_method": 575,
+          "resolution_requested": 574
+        },
+        "errors": {
+          "context": 95,
+          "route": 57,
+          "rejected": 25,
+          "entities": 1,
+          "resolution": 1
+        },
+        "slices": {
+          "balanced": {
+            "n": 348,
+            "exact": 259,
+            "intent": 320
+          },
+          "english_dominant": {
+            "n": 104,
+            "exact": 70,
+            "intent": 98
+          },
+          "hindi_dominant": {
+            "n": 148,
+            "exact": 107,
+            "intent": 145
+          }
+        },
+        "product_hits": 112
+      }
+    },
+    "exact_wins_over_svm": {
+      "knn": 15,
+      "svm": 0,
+      "minilm": 22,
+      "qwen": 15,
+      "hybrid": 0
+    },
+    "sha256": "b1399fbeaf53c53ee024f19cd0cf592fedd51a51de31d9e30fac4f625bc537f7"
+  },
+  "shift": {
+    "n": 50,
+    "products": 12,
+    "systems": {
+      "knn": {
+        "valid": 50,
+        "exact": 3,
+        "correct": {
+          "intent": 37,
+          "category": 36,
+          "issue_type": 29,
+          "urgency": 28,
+          "sentiment": 38,
+          "language_mix": 13,
+          "order_id": 47,
+          "product_name": 38,
+          "payment_method": 49,
+          "resolution_requested": 28
+        },
+        "errors": {
+          "context": 44,
+          "route": 21,
+          "resolution": 22,
+          "entities": 16
+        },
+        "p50_ms": 1.123,
+        "p95_ms": 1.582,
+        "peak_mib": 103.8,
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 2,
+            "intent": 9
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 0,
+            "intent": 6
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 1,
+            "intent": 11
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 0,
+            "intent": 11
+          }
+        },
+        "product_hits": 0
+      },
+      "svm": {
+        "valid": 50,
+        "exact": 0,
+        "correct": {
+          "intent": 38,
+          "category": 35,
+          "issue_type": 31,
+          "urgency": 20,
+          "sentiment": 31,
+          "language_mix": 11,
+          "order_id": 47,
+          "product_name": 38,
+          "payment_method": 49,
+          "resolution_requested": 23
+        },
+        "errors": {
+          "context": 49,
+          "route": 20,
+          "resolution": 27,
+          "entities": 16
+        },
+        "p50_ms": 0.321,
+        "p95_ms": 0.395,
+        "peak_mib": 166.2,
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 0,
+            "intent": 10
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 0,
+            "intent": 8
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 0,
+            "intent": 12
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 0,
+            "intent": 8
+          }
+        },
+        "product_hits": 0
+      },
+      "minilm": {
+        "valid": 50,
+        "exact": 5,
+        "correct": {
+          "intent": 36,
+          "category": 32,
+          "issue_type": 27,
+          "urgency": 21,
+          "sentiment": 30,
+          "language_mix": 31,
+          "order_id": 48,
+          "product_name": 38,
+          "payment_method": 49,
+          "resolution_requested": 25
+        },
+        "errors": {
+          "context": 40,
+          "resolution": 25,
+          "route": 23,
+          "entities": 15
+        },
+        "p50_ms": 2.761,
+        "p95_ms": 3.187,
+        "peak_mib": 874.6,
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 0,
+            "intent": 12
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 2,
+            "intent": 7
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 2,
+            "intent": 11
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 1,
+            "intent": 6
+          }
+        },
+        "product_hits": 0
+      },
+      "qwen": {
+        "valid": 30,
+        "exact": 4,
+        "correct": {
+          "intent": 29,
+          "category": 27,
+          "issue_type": 25,
+          "urgency": 12,
+          "sentiment": 26,
+          "language_mix": 10,
+          "order_id": 30,
+          "product_name": 28,
+          "payment_method": 30,
+          "resolution_requested": 22
+        },
+        "errors": {
+          "context": 25,
+          "rejected": 20,
+          "resolution": 8,
+          "route": 6,
+          "entities": 2
+        },
+        "p50_ms": 629.171,
+        "p95_ms": 721.425,
+        "peak_mib": 1803.6,
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 3,
+            "intent": 7
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 0,
+            "intent": 5
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 1,
+            "intent": 11
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 0,
+            "intent": 6
+          }
+        },
+        "product_hits": 4
+      },
+      "hybrid": {
+        "valid": 30,
+        "exact": 0,
+        "correct": {
+          "intent": 29,
+          "category": 27,
+          "issue_type": 25,
+          "urgency": 11,
+          "sentiment": 15,
+          "language_mix": 7,
+          "order_id": 30,
+          "product_name": 28,
+          "payment_method": 30,
+          "resolution_requested": 22
+        },
+        "errors": {
+          "context": 30,
+          "rejected": 20,
+          "resolution": 8,
+          "route": 6,
+          "entities": 2
+        },
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 0,
+            "intent": 7
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 0,
+            "intent": 5
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 0,
+            "intent": 11
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 0,
+            "intent": 6
+          }
+        },
+        "product_hits": 4
+      },
+      "gemini": {
+        "valid": 50,
+        "exact": 20,
+        "correct": {
+          "intent": 47,
+          "category": 49,
+          "issue_type": 48,
+          "urgency": 39,
+          "sentiment": 43,
+          "language_mix": 35,
+          "order_id": 45,
+          "product_name": 49,
+          "payment_method": 50,
+          "resolution_requested": 44
+        },
+        "errors": {
+          "entities": 6,
+          "context": 26,
+          "resolution": 6,
+          "route": 4
+        },
+        "slices": {
+          "correction": {
+            "n": 12,
+            "exact": 1,
+            "intent": 12
+          },
+          "indirect": {
+            "n": 12,
+            "exact": 7,
+            "intent": 11
+          },
+          "mixed_script": {
+            "n": 13,
+            "exact": 7,
+            "intent": 12
+          },
+          "shorthand": {
+            "n": 13,
+            "exact": 5,
+            "intent": 12
+          }
+        },
+        "product_hits": 11
+      }
+    },
+    "exact_wins_over_svm": {
+      "knn": 3,
+      "svm": 0,
+      "minilm": 5,
+      "qwen": 4,
+      "hybrid": 0,
+      "gemini": 20
+    },
+    "sha256": "c2e52763099153f2bcb8d51697a465c1fecf2877ea480ab192e2a58578ee5314"
+  }
+}

@@ -56,10 +56,11 @@ Choose the specific scenario encoded by the message. Current families cover:
 - Payments: wallet, timeout, COD, EMI, duplicate card charge, UPI.
 - Products: warranty, defective item, installation, counterfeit item, missing
   accessories.
-- Returns: exchange, return pickup, wrong item, damaged item, size mismatch.
-- Account: login, OTP, password reset, account locked, profile update.
-- Offers: coupon not applied, cashback, sale price, negotiation.
-- Praise: delivery, product, or service praise.
+- Returns: exchange, replacement, return pickup, damaged item, size mismatch.
+- Account: address, phone, profile or email update, login and OTP.
+- Offers: cashback, negotiation, discount, coupon request and price match.
+- Praise: use a null issue and the orders, products or refunds category.
+  General praise for support takes a null category as well.
 - Spam and OOD: the matching generator scenario.
 
 Use the exact snake-case value from `taxonomy.py`. Never create a synonym such

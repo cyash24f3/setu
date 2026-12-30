@@ -1,10 +1,12 @@
 """Build the browser-only BoliDesk release using the exact recorded split."""
+
 import argparse
 import json
 from pathlib import Path
 
 from setu.data.generate import generate_dataset
 from setu.data.split import group_aware_split
+from setu.schema import PAYMENT_ALIASES, SetuOutput
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,13 +36,20 @@ def export(evaluate: bool = False) -> None:
             assert release not in case
             case[release] = item["parsed"]
             if item["parsed"]:
-                assert sum(
-                    value == item["parsed"].get(key) for key, value in case["gold"].items()
-                ) == item["gold_fields"]
+                assert (
+                    sum(value == item["parsed"].get(key) for key, value in case["gold"].items())
+                    == item["gold_fields"]
+                )
     assert len(cases) == 50 and all("q8" in c and "q4km" in c for c in cases.values())
     payload = {
         "examples": [[r.text, r.intent, r.category, r.issue_type] for r in train],
         "cases": list(cases.values()),
+        "attributes": [
+            [r.urgency, r.sentiment, r.language_mix, r.resolution_requested] for r in train
+        ],
+        "products": sorted({r.product_name for r in train if r.product_name}),
+        "payments": {key: sorted(values) for key, values in PAYMENT_ALIASES.items()},
+        "schema": SetuOutput.model_json_schema(),
     }
     (ROOT / "demo/data.json").write_text(
         json.dumps(payload, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8"
