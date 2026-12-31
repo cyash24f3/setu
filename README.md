@@ -2,7 +2,7 @@
 
 ![BoliDesk message desk](docs/desk.png)
 
-[Open the message desk](https://bolidesk.onrender.com/) · [Interactive benchmarks](https://bolidesk.onrender.com/#benchmarks) · [Serving service (`vaahan`)](https://github.com/cyash24f3/vaahan) · [Benchmark protocol](docs/benchmark.md)
+[Open the message desk](https://cyash24f3.github.io/setu/) · [Interactive benchmarks](https://cyash24f3.github.io/setu/#benchmarks) · [Serving service (`vaahan`)](https://github.com/cyash24f3/vaahan) · [Benchmark protocol](docs/benchmark.md)
 
 Turn English and Hinglish e-commerce support messages into a strict ten-field JSON record. The static site runs sub-millisecond browser classifiers with confidence-based review gating; [`vaahan`](https://github.com/cyash24f3/vaahan) serves the fine-tuned **Qwen3.5-2B QLoRA** adapter via FastAPI and `llama.cpp` with **hierarchical GBNF constrained decoding** and **4-slot continuous batching**.
 
@@ -23,7 +23,7 @@ Every system predicts `intent`, `category`, `issue_type`, `urgency`, `sentiment`
 
 - **Where classical ML wins:** On template-matched in-distribution test data (`n=600`), Linear SVM runs in `0.30 ms` and reaches `83.5%` 10-field exact match (`100%` route).
 - **Where fine-tuned Qwen + GBNF wins:** On [150 messy Hinglish tickets](data/routing/field.jsonl) (typos, SMS shorthand like `"oven ki wrnty kitne din tk h"`, Devanagari/Latin mix, negation, multi-clause) and [50 unfamiliar phrasing cases](data/challenge/shift.jsonl), GBNF-constrained Qwen beats every classical model on intent (`82.0%` vs `68.7%` SVM), route (`57.3%` vs `49.3%` SVM), and unseen product recovery (**22/25 = 88.0%** on `field` and **11/12 = 91.7%** on `shift`, matching Gemini 3.5 Flash Lite locally on a 2B model while catalog-based classifiers get **0**).
-- **Honest limitations:** All training and current evaluation datasets are synthetic with provisional labels (independent two-reviewer human evaluation via [`tools/collect.py`](tools/collect.py) and [Contribute](https://bolidesk.onrender.com/#collect) is ready and pending). On constrained decoding, greedy prefix lock-in can still map a near-miss token prefix onto the wrong valid enum (e.g., `"product_warranty"` locking into `"product_defective"` after `"product_"`).
+- **Honest limitations:** All training and current evaluation datasets are synthetic with provisional labels (independent two-reviewer human evaluation via [`tools/collect.py`](tools/collect.py) and [Contribute](https://cyash24f3.github.io/setu/#collect) is ready and pending). On constrained decoding, greedy prefix lock-in can still map a near-miss token prefix onto the wrong valid enum (e.g., `"product_warranty"` locking into `"product_defective"` after `"product_"`).
 
 ![BoliDesk interactive benchmarks](docs/benchmarks.png)
 
@@ -40,7 +40,7 @@ The separate [`vaahan`](https://github.com/cyash24f3/vaahan) service runs the pi
 
 Try **Double debit** in the desk: *“Paise do baar kat gaye UPI se, please check karo. Order cancel mat karna.”* The updated word + character-n-gram SVM normalizes spelling variants, checks negation and payment conflicts, identifies a duplicate UPI debit, and holds low-margin or conflicting messages in a local review queue instead of silently accepting them.
 
-On [150 messy Hinglish cases](data/routing/field.jsonl), the updated browser router lifted correct routes from `74 → 92` and ten-field exact matches from `4 → 40`, accepting 99 messages automatically (`75.8%` route accuracy) and holding 51 uncertain cases for review (`0.82 ms` median latency, `$0` API cost). [Routing report](docs/routing.md) · [Start a blind review](https://bolidesk.onrender.com/#collect)
+On [150 messy Hinglish cases](data/routing/field.jsonl), the updated browser router lifted correct routes from `74 → 92` and ten-field exact matches from `4 → 40`, accepting 99 messages automatically (`75.8%` route accuracy) and holding 51 uncertain cases for review (`0.82 ms` median latency, `$0` API cost). [Routing report](docs/routing.md) · [Start a blind review](https://cyash24f3.github.io/setu/#collect)
 
 ## Run locally
 
